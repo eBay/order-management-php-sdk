@@ -1,8 +1,0 @@
-{
-  "createOrderCancellation": {
-    "__typename": "OrderNotFoundError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World",
-    "orderId": "9b021938-77df-491e-911f-231d22b9a1d9"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "contractCancellation": {
-    "__typename": "ContractCancellationNotFoundError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World",
-    "requestedContractCancellationId": "475cf06c-a472-4066-bafb-0e316eef28c3"
-  }
-}

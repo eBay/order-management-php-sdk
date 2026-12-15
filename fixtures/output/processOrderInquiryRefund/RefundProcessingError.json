@@ -1,7 +1,0 @@
-{
-  "processOrderInquiryRefund": {
-    "__typename": "RefundProcessingError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World"
-  }
-}

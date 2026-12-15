@@ -22,7 +22,7 @@ readonly class LogisticsFulfillmentPlan
 {
     public function __construct(
         public ?string $planType = null,
-        /** @var LogisticsStep[] */
+        /** @var (LogisticsStep|DigitalDeliveryStep|PackageDropOffStep|PickupStep|ServiceStep|ShippingStep)[] */
         public array $logisticsPlanSteps = [],
     ) {}
 

@@ -22,7 +22,7 @@ readonly class OrderCancellation
 {
     public function __construct(
         public ?string $cancellationId = null,
-        public ?ContractCancellationStatus $status = null,
+        public ContractCancellationStatus|ContractCancellationAwaitingActionFromSeller|ContractCancellationCompleted|ContractCancellationDeclined|ContractCancellationPending|null $status = null,
     ) {}
 
     /** @param array<string, mixed> $data */

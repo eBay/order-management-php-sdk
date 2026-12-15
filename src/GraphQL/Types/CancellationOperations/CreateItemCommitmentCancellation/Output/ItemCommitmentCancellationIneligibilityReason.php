@@ -27,12 +27,18 @@ readonly class ItemCommitmentCancellationIneligibilityReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CancellationItemCommitmentIneligible|ItemCommitmentCancellationConflictWithWindowElapsed|ItemCommitmentCancellationExistsConflict|ItemCommitmentCancellationReasonNotAllowed
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-            itemCommitmentId: $data['itemCommitmentId'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'CancellationItemCommitmentIneligible' => CancellationItemCommitmentIneligible::fromArray($data),
+            'ItemCommitmentCancellationConflictWithWindowElapsed' => ItemCommitmentCancellationConflictWithWindowElapsed::fromArray($data),
+            'ItemCommitmentCancellationExistsConflict' => ItemCommitmentCancellationExistsConflict::fromArray($data),
+            'ItemCommitmentCancellationReasonNotAllowed' => ItemCommitmentCancellationReasonNotAllowed::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+                itemCommitmentId: $data['itemCommitmentId'] ?? null,
+            ),
+        };
     }
 }

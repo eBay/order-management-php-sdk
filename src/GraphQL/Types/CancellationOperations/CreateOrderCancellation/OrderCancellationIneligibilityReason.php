@@ -27,12 +27,18 @@ readonly class OrderCancellationIneligibilityReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CancellationOrderIneligible|OrderCancellationConflictWithWindowElapsed|OrderCancellationExistsConflict|OrderCancellationReasonNotAllowed
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-            orderId: $data['orderId'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'CancellationOrderIneligible' => CancellationOrderIneligible::fromArray($data),
+            'OrderCancellationConflictWithWindowElapsed' => OrderCancellationConflictWithWindowElapsed::fromArray($data),
+            'OrderCancellationExistsConflict' => OrderCancellationExistsConflict::fromArray($data),
+            'OrderCancellationReasonNotAllowed' => OrderCancellationReasonNotAllowed::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+                orderId: $data['orderId'] ?? null,
+            ),
+        };
     }
 }

@@ -23,7 +23,7 @@ readonly class ReturnActionNotPermittedError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ReturnAction[] */
+        /** @var (ReturnAction|ApproveReturnAction|DeclineReturnAction|NegotiateOnReturnAction|ProcessReturnRefundAction|ProvideRmaNumberReturnAction|ProvideShipmentInfoReturnAction|RecordReturnReceivedAction|ReturnReferralAction|SendMessageReturnAction)[] */
         public array $availableActions = [],
     ) {}
 

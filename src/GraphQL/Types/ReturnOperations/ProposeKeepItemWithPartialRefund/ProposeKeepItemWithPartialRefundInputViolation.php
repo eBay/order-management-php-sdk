@@ -26,11 +26,15 @@ readonly class ProposeKeepItemWithPartialRefundInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|PartialRefundItemPriceViolation|ShippingPriceWaiverViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'PartialRefundItemPriceViolation' => PartialRefundItemPriceViolation::fromArray($data),
+            'ShippingPriceWaiverViolation' => ShippingPriceWaiverViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

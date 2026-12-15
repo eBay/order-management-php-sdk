@@ -23,7 +23,7 @@ readonly class ItemCommitmentCancellationEligibilityError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ItemCommitmentCancellationIneligibilityReason[] */
+        /** @var (ItemCommitmentCancellationIneligibilityReason|CancellationItemCommitmentIneligible|ItemCommitmentCancellationConflictWithWindowElapsed|ItemCommitmentCancellationExistsConflict|ItemCommitmentCancellationReasonNotAllowed)[] */
         public array $ineligibilityReasons = [],
     ) {}
 

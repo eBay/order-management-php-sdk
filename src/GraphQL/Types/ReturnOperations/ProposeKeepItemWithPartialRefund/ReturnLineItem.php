@@ -23,7 +23,7 @@ readonly class ReturnLineItem
     public function __construct(
         public ?string $returnLineItemId = null,
         public ?int $requestedQuantity = null,
-        public ?ReturnReason $returnReason = null,
+        public ReturnReason|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|ReturnReasonUndisclosed|WrongItemReceived|null $returnReason = null,
         public ?string $returnNote = null,
         public ?OrderLineItem $orderLineItem = null,
     ) {}

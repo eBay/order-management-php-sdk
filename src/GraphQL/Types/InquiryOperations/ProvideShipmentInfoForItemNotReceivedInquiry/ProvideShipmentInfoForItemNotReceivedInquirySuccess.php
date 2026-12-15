@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\ProvideShipmentIn
 readonly class ProvideShipmentInfoForItemNotReceivedInquirySuccess
 {
     public function __construct(
-        public ?OrderInquiry $orderInquiry = null,
+        public OrderInquiry|ItemNotReceivedInquiry|null $orderInquiry = null,
     ) {}
 
     /** @param array<string, mixed> $data */

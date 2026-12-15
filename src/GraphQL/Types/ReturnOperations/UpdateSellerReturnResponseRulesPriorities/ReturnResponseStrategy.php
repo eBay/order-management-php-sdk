@@ -26,11 +26,15 @@ readonly class ReturnResponseStrategy
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnResponseKeepItemStrategy|ReturnResponseReturnItemStrategy
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnResponseKeepItemStrategy' => ReturnResponseKeepItemStrategy::fromArray($data),
+            'ReturnResponseReturnItemStrategy' => ReturnResponseReturnItemStrategy::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

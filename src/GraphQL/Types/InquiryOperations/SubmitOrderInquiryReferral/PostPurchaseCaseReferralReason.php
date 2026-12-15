@@ -26,11 +26,29 @@ readonly class PostPurchaseCaseReferralReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|BuyerConfirmedDelivery|ConfirmedDelivery|DamagedItemReturned|HeldAtCustoms|NoRefundForReturnShipping|OtherReferral|OtherReferralReason|ReceivedEmptyBox|RefundedBuyer|RefundNotReceived|ReplacementSent|ReturnedWrongItem|ReturnNotReceived|SellerConfirmedShipment|UnableToReachAgreement|UnresponsiveTradingPartner
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'BuyerConfirmedDelivery' => BuyerConfirmedDelivery::fromArray($data),
+            'ConfirmedDelivery' => ConfirmedDelivery::fromArray($data),
+            'DamagedItemReturned' => DamagedItemReturned::fromArray($data),
+            'HeldAtCustoms' => HeldAtCustoms::fromArray($data),
+            'NoRefundForReturnShipping' => NoRefundForReturnShipping::fromArray($data),
+            'OtherReferral' => OtherReferral::fromArray($data),
+            'OtherReferralReason' => OtherReferralReason::fromArray($data),
+            'ReceivedEmptyBox' => ReceivedEmptyBox::fromArray($data),
+            'RefundedBuyer' => RefundedBuyer::fromArray($data),
+            'RefundNotReceived' => RefundNotReceived::fromArray($data),
+            'ReplacementSent' => ReplacementSent::fromArray($data),
+            'ReturnedWrongItem' => ReturnedWrongItem::fromArray($data),
+            'ReturnNotReceived' => ReturnNotReceived::fromArray($data),
+            'SellerConfirmedShipment' => SellerConfirmedShipment::fromArray($data),
+            'UnableToReachAgreement' => UnableToReachAgreement::fromArray($data),
+            'UnresponsiveTradingPartner' => UnresponsiveTradingPartner::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

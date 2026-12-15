@@ -26,11 +26,15 @@ readonly class OrderInquiryInformationRequested
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ShipmentTrackingInformationRequested|SignatureConfirmationRequested
     {
-        return new self(
-            requestedAt: $data['requestedAt'] ?? null,
-            requester: $data['requester'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ShipmentTrackingInformationRequested' => ShipmentTrackingInformationRequested::fromArray($data),
+            'SignatureConfirmationRequested' => SignatureConfirmationRequested::fromArray($data),
+            default => new self(
+                requestedAt: $data['requestedAt'] ?? null,
+                requester: $data['requester'] ?? null,
+            ),
+        };
     }
 }

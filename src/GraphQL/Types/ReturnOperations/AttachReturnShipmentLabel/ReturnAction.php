@@ -26,11 +26,22 @@ readonly class ReturnAction
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ApproveReturnAction|DeclineReturnAction|NegotiateOnReturnAction|ProcessReturnRefundAction|ProvideRmaNumberReturnAction|ProvideShipmentInfoReturnAction|RecordReturnReceivedAction|ReturnReferralAction|SendMessageReturnAction
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ApproveReturnAction' => ApproveReturnAction::fromArray($data),
+            'DeclineReturnAction' => DeclineReturnAction::fromArray($data),
+            'NegotiateOnReturnAction' => NegotiateOnReturnAction::fromArray($data),
+            'ProcessReturnRefundAction' => ProcessReturnRefundAction::fromArray($data),
+            'ProvideRmaNumberReturnAction' => ProvideRmaNumberReturnAction::fromArray($data),
+            'ProvideShipmentInfoReturnAction' => ProvideShipmentInfoReturnAction::fromArray($data),
+            'RecordReturnReceivedAction' => RecordReturnReceivedAction::fromArray($data),
+            'ReturnReferralAction' => ReturnReferralAction::fromArray($data),
+            'SendMessageReturnAction' => SendMessageReturnAction::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

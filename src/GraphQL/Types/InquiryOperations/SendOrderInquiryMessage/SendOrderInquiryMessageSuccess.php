@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\SendOrderInquiryM
 readonly class SendOrderInquiryMessageSuccess
 {
     public function __construct(
-        public ?OrderInquiry $orderInquiry = null,
+        public OrderInquiry|ItemNotReceivedInquiry|null $orderInquiry = null,
     ) {}
 
     /** @param array<string, mixed> $data */

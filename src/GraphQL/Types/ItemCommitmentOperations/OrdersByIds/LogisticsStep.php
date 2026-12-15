@@ -25,10 +25,17 @@ readonly class LogisticsStep
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|DigitalDeliveryStep|PackageDropOffStep|PickupStep|ServiceStep|ShippingStep
     {
-        return new self(
-            methodName: isset($data['methodName']) ? DisplayableId::fromArray($data['methodName']) : null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'DigitalDeliveryStep' => DigitalDeliveryStep::fromArray($data),
+            'PackageDropOffStep' => PackageDropOffStep::fromArray($data),
+            'PickupStep' => PickupStep::fromArray($data),
+            'ServiceStep' => ServiceStep::fromArray($data),
+            'ShippingStep' => ShippingStep::fromArray($data),
+            default => new self(
+                methodName: isset($data['methodName']) ? DisplayableId::fromArray($data['methodName']) : null,
+            ),
+        };
     }
 }

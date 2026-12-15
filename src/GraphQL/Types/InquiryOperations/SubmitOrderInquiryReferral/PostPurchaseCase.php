@@ -22,9 +22,9 @@ readonly class PostPurchaseCase
 {
     public function __construct(
         public ?string $caseId = null,
-        public ?PostPurchaseCaseStatus $status = null,
+        public PostPurchaseCaseStatus|PostPurchaseCaseClosed|PostPurchaseCaseOnHold|PostPurchaseCaseOpen|null $status = null,
         public ?string $initiator = null,
-        public ?PostPurchaseCaseReferralReason $reason = null,
+        public PostPurchaseCaseReferralReason|BuyerConfirmedDelivery|ConfirmedDelivery|DamagedItemReturned|HeldAtCustoms|NoRefundForReturnShipping|OtherReferral|OtherReferralReason|ReceivedEmptyBox|RefundedBuyer|RefundNotReceived|ReplacementSent|ReturnedWrongItem|ReturnNotReceived|SellerConfirmedShipment|UnableToReachAgreement|UnresponsiveTradingPartner|null $reason = null,
     ) {}
 
     /** @param array<string, mixed> $data */

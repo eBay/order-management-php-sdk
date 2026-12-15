@@ -26,11 +26,15 @@ readonly class SellerReturnRuleStatus
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnRuleDisabledStatus|ReturnRuleEnabledStatus
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnRuleDisabledStatus' => ReturnRuleDisabledStatus::fromArray($data),
+            'ReturnRuleEnabledStatus' => ReturnRuleEnabledStatus::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

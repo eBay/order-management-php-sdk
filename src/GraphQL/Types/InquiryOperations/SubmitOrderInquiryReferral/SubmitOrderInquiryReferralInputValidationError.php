@@ -23,7 +23,7 @@ readonly class SubmitOrderInquiryReferralInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var SubmitOrderInquiryReferralInputViolation[] */
+        /** @var (SubmitOrderInquiryReferralInputViolation|OrderInquiryMessageFieldViolation|OrderInquiryReferralViolation)[] */
         public array $violations = [],
     ) {}
 

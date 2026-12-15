@@ -26,11 +26,16 @@ readonly class PostPurchaseRelistTaskStatus
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|PostPurchaseRelistTaskCompleted|PostPurchaseRelistTaskFailed|PostPurchaseRelistTaskInitiated
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'PostPurchaseRelistTaskCompleted' => PostPurchaseRelistTaskCompleted::fromArray($data),
+            'PostPurchaseRelistTaskFailed' => PostPurchaseRelistTaskFailed::fromArray($data),
+            'PostPurchaseRelistTaskInitiated' => PostPurchaseRelistTaskInitiated::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

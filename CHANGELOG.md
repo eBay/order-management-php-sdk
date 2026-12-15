@@ -1,5 +1,15 @@
 # ChangeLog
 
+## 0.4.0 (12/15/2026)
+
+**Breaking changes**
+- The following operations changed signature on `OrderManagementGraphQLClient`:
+| Operation | Previous signature | New signature |
+| --- | --- | --- |
+| `orderReturn` | `orderReturn(OrderReturnInput input, ?string accessToken, ?RequestOptions requestOptions)` | `orderReturn(OrderReturnInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+| `proposeKeepItemWithPartialRefund` | `proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput input, ?string accessToken, ?RequestOptions requestOptions)` | `proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+| `sellerOrderReturns` | `sellerOrderReturns(SellerOrderReturnsInput input, ?string accessToken, ?RequestOptions requestOptions)` | `sellerOrderReturns(SellerOrderReturnsInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+
 ## 0.3.1 (12/11/2026)
 
 ### Security

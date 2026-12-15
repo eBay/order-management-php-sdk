@@ -23,7 +23,7 @@ readonly class ReturnRuleInvalidConditionsError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ReturnRuleConditionViolation[] */
+        /** @var (ReturnRuleConditionViolation|ReturnRuleDuplicateConditionViolation|ReturnRuleItemCategoryConditionViolation|ReturnRuleItemLocationCountryViolation|ReturnRuleListingGroupConditionViolation|ReturnRuleRefundRangeConditionViolation|ReturnRuleShipmentOriginCountryViolation)[] */
         public array $ruleConditionViolation = [],
     ) {}
 

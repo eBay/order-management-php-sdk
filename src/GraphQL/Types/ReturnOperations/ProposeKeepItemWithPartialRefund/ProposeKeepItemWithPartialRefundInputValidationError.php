@@ -23,7 +23,7 @@ readonly class ProposeKeepItemWithPartialRefundInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ProposeKeepItemWithPartialRefundInputViolation[] */
+        /** @var (ProposeKeepItemWithPartialRefundInputViolation|PartialRefundItemPriceViolation|ShippingPriceWaiverViolation)[] */
         public array $violations = [],
     ) {}
 

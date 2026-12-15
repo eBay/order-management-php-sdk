@@ -26,11 +26,17 @@ readonly class ContractCancellationStatus
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ContractCancellationAwaitingActionFromSeller|ContractCancellationCompleted|ContractCancellationDeclined|ContractCancellationPending
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ContractCancellationAwaitingActionFromSeller' => ContractCancellationAwaitingActionFromSeller::fromArray($data),
+            'ContractCancellationCompleted' => ContractCancellationCompleted::fromArray($data),
+            'ContractCancellationDeclined' => ContractCancellationDeclined::fromArray($data),
+            'ContractCancellationPending' => ContractCancellationPending::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

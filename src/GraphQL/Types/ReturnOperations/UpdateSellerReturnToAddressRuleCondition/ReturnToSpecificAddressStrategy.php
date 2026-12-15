@@ -22,6 +22,8 @@ readonly class ReturnToSpecificAddressStrategy
 {
     public function __construct(
         public ?Address $returnAddress = null,
+        public ?string $code = null,
+        public ?string $displayText = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -29,6 +31,8 @@ readonly class ReturnToSpecificAddressStrategy
     {
         return new self(
             returnAddress: isset($data['returnAddress']) ? Address::fromArray($data['returnAddress']) : null,
+            code: $data['code'] ?? null,
+            displayText: $data['displayText'] ?? null,
         );
     }
 }

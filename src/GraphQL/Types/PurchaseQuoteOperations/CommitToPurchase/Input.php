@@ -31,9 +31,6 @@ readonly class Input
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             itemId: $data['itemId'],
             price: AmountInput::fromArray($data['price']),

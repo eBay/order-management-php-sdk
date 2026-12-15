@@ -21,7 +21,6 @@ namespace EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns
 readonly class Input
 {
     public function __construct(
-        public string $scenario,
         public ?OrderReturnInitialPageInput $initialPage = null,
         public ?PageInfoInput $pagination = null,
     ) {}
@@ -29,13 +28,9 @@ readonly class Input
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             initialPage: isset($data['initialPage']) ? OrderReturnInitialPageInput::fromArray($data['initialPage']) : null,
             pagination: isset($data['pagination']) ? PageInfoInput::fromArray($data['pagination']) : null,
-            scenario: $data['scenario'],
         );
     }
 
@@ -46,18 +41,6 @@ readonly class Input
             [
                 'initialPage' => $this->initialPage !== null ? (object)$this->initialPage->toArray() : null,
                 'pagination' => $this->pagination !== null ? (object)$this->pagination->toArray() : null,
-            ],
-            static fn($value) => $value !== null,
-        );
-    }
-
-    /** @return array<string, mixed> */
-    public function toVariables(): array
-    {
-        return array_filter(
-            [
-                'input' => (object)$this->toArray(),
-            'scenario' => $this->scenario,
             ],
             static fn($value) => $value !== null,
         );

@@ -22,7 +22,7 @@ readonly class ReturnToAddressRequiredError
 {
     public function __construct(
         public ?string $errorCode = null,
-        public ?ReturnToAddressRoutingStrategy $addressRoutingStrategy = null,
+        public ReturnToAddressRoutingStrategy|ReturnToNearestSellerAddressStrategy|ReturnToOriginalShipFromAddressStrategy|ReturnToSpecificAddressStrategy|null $addressRoutingStrategy = null,
         public ?string $errorMessage = null,
     ) {}
 

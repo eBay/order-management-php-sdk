@@ -23,7 +23,7 @@ readonly class DeclineCancellationInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var DeclineCancellationViolation[] */
+        /** @var (DeclineCancellationViolation|CancellationShippedDateViolation|CancellationShippingCarrierCodeViolation|CancellationTrackingNumberViolation)[] */
         public array $violations = [],
     ) {}
 

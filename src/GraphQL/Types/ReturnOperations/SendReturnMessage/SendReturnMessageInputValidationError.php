@@ -23,7 +23,7 @@ readonly class SendReturnMessageInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var SendMessageInputViolation[] */
+        /** @var (SendMessageInputViolation|ReturnNoteViolation)[] */
         public array $violations = [],
     ) {}
 

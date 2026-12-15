@@ -26,11 +26,15 @@ readonly class SubmitOrderInquiryReferralInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|OrderInquiryMessageFieldViolation|OrderInquiryReferralViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'OrderInquiryMessageFieldViolation' => OrderInquiryMessageFieldViolation::fromArray($data),
+            'OrderInquiryReferralViolation' => OrderInquiryReferralViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

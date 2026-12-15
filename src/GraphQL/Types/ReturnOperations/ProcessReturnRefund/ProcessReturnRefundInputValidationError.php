@@ -23,7 +23,7 @@ readonly class ProcessReturnRefundInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ProcessReturnRefundInputViolation[] */
+        /** @var (ProcessReturnRefundInputViolation|ItemPriceRefundWithholdViolation|ShippingPriceRefundWithholdViolation)[] */
         public array $violations = [],
     ) {}
 

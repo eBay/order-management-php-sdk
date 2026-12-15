@@ -28,9 +28,6 @@ readonly class ItemCommitmentsInput
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             itemCommitmentsFirstPage: isset($data['itemCommitmentsFirstPage']) ? ItemCommitmentsFirstPageInput::fromArray($data['itemCommitmentsFirstPage']) : null,
             itemCommitmentsPage: isset($data['itemCommitmentsPage']) ? PageInfoInput::fromArray($data['itemCommitmentsPage']) : null,

@@ -21,8 +21,11 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\ProcessOrderInqui
 readonly class OrderInquiry
 {
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ItemNotReceivedInquiry
     {
-        return new self();
+        return match ($data['__typename'] ?? null) {
+            'ItemNotReceivedInquiry' => ItemNotReceivedInquiry::fromArray($data),
+            default => new self(),
+        };
     }
 }

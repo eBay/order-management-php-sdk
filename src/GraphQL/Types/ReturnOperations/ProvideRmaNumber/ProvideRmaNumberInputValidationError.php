@@ -23,7 +23,7 @@ readonly class ProvideRmaNumberInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ProvideRmaNumberInputViolation[] */
+        /** @var (ProvideRmaNumberInputViolation|ReturnRmaNumberViolation)[] */
         public array $violations = [],
     ) {}
 

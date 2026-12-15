@@ -28,12 +28,20 @@ readonly class OrderLineItemCancellationIneligibilityReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CancellationConflictWithDispute|CancellationConflictWithFulfillment|CancellationConflictWithInquiry|CancellationConflictWithPaymentIssue|CancellationConflictWithRefund|CancellationConflictWithReturn
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-            orderLineItemIds: $data['orderLineItemIds'] ?? [],
-        );
+        return match ($data['__typename'] ?? null) {
+            'CancellationConflictWithDispute' => CancellationConflictWithDispute::fromArray($data),
+            'CancellationConflictWithFulfillment' => CancellationConflictWithFulfillment::fromArray($data),
+            'CancellationConflictWithInquiry' => CancellationConflictWithInquiry::fromArray($data),
+            'CancellationConflictWithPaymentIssue' => CancellationConflictWithPaymentIssue::fromArray($data),
+            'CancellationConflictWithRefund' => CancellationConflictWithRefund::fromArray($data),
+            'CancellationConflictWithReturn' => CancellationConflictWithReturn::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+                orderLineItemIds: $data['orderLineItemIds'] ?? [],
+            ),
+        };
     }
 }

@@ -26,11 +26,15 @@ readonly class AttachReturnShipmentLabelInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnShippingCarrierNameViolation|ReturnTrackingNumberViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnShippingCarrierNameViolation' => ReturnShippingCarrierNameViolation::fromArray($data),
+            'ReturnTrackingNumberViolation' => ReturnTrackingNumberViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

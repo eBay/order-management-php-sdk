@@ -23,7 +23,7 @@ readonly class OrderInquiryActionNotPermittedError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var OrderInquiryAction[] */
+        /** @var (OrderInquiryAction|OrderInquiryCloseAction|OrderInquiryProvideInfoAction|OrderInquiryReferralAction|OrderInquiryRefundAction)[] */
         public array $availableActions = [],
     ) {}
 

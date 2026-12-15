@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWit
 readonly class ReturnOffer
 {
     public function __construct(
-        public ?ReturnOfferStatus $status = null,
+        public ReturnOfferStatus|ReturnOfferAccepted|ReturnOfferDeclined|ReturnOfferExpired|ReturnOfferPending|null $status = null,
         /** @var (KeepItemPartialRefundTerm)[] */
         public array $proposedTerm = [],
     ) {}

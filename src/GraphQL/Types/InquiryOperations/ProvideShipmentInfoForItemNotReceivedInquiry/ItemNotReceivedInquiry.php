@@ -24,6 +24,15 @@ readonly class ItemNotReceivedInquiry
         public ?string $inquiryId = null,
         /** @var OrderInquiryInformation[] */
         public array $providedInformation = [],
+        public ?string $closedAt = null,
+        public ?string $createdAt = null,
+        public ?string $initiator = null,
+        /** @var array<int, mixed> */
+        public array $inquirers = [],
+        /** @var (OrderInquiryInformationRequested|ShipmentTrackingInformationRequested|SignatureConfirmationRequested)[] */
+        public array $requestedInformation = [],
+        public ?string $responder = null,
+        public OrderInquiryStatus|OrderInquiryClosed|OrderInquiryOpen|null $status = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -32,6 +41,13 @@ readonly class ItemNotReceivedInquiry
         return new self(
             inquiryId: $data['inquiryId'] ?? null,
             providedInformation: array_map(fn($item) => OrderInquiryInformation::fromArray($item), $data['providedInformation'] ?? []),
+            closedAt: $data['closedAt'] ?? null,
+            createdAt: $data['createdAt'] ?? null,
+            initiator: $data['initiator'] ?? null,
+            inquirers: $data['inquirers'] ?? [],
+            requestedInformation: array_map(fn($item) => OrderInquiryInformationRequested::fromArray($item), $data['requestedInformation'] ?? []),
+            responder: $data['responder'] ?? null,
+            status: isset($data['status']) ? OrderInquiryStatus::fromArray($data['status']) : null,
         );
     }
 }

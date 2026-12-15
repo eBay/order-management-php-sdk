@@ -26,11 +26,15 @@ readonly class ProcessReturnRefundInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ItemPriceRefundWithholdViolation|ShippingPriceRefundWithholdViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ItemPriceRefundWithholdViolation' => ItemPriceRefundWithholdViolation::fromArray($data),
+            'ShippingPriceRefundWithholdViolation' => ShippingPriceRefundWithholdViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

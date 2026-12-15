@@ -27,12 +27,18 @@ readonly class PurchaseQuoteCancellationIneligibilityReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CancellationPurchaseQuoteIneligible|PurchaseQuoteCancellationConflictWithWindowElapsed|PurchaseQuoteCancellationExistsConflict|PurchaseQuoteCancellationReasonNotAllowed
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-            purchaseQuoteId: $data['purchaseQuoteId'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'CancellationPurchaseQuoteIneligible' => CancellationPurchaseQuoteIneligible::fromArray($data),
+            'PurchaseQuoteCancellationConflictWithWindowElapsed' => PurchaseQuoteCancellationConflictWithWindowElapsed::fromArray($data),
+            'PurchaseQuoteCancellationExistsConflict' => PurchaseQuoteCancellationExistsConflict::fromArray($data),
+            'PurchaseQuoteCancellationReasonNotAllowed' => PurchaseQuoteCancellationReasonNotAllowed::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+                purchaseQuoteId: $data['purchaseQuoteId'] ?? null,
+            ),
+        };
     }
 }

@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\OrderInquiry;
 readonly class OrderInquiryRespondByAction
 {
     public function __construct(
-        public ?OrderInquiryAction $respondAction = null,
+        public OrderInquiryAction|OrderInquiryCloseAction|OrderInquiryProvideInfoAction|OrderInquiryReferralAction|OrderInquiryRefundAction|null $respondAction = null,
         public ?string $responseDueAt = null,
     ) {}
 

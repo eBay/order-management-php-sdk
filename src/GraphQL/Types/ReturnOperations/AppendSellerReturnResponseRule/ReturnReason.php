@@ -26,11 +26,29 @@ readonly class ReturnReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|ReturnReasonUndisclosed|WrongItemReceived
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'Counterfeit' => Counterfeit::fromArray($data),
+            'DamagedItemReceived' => DamagedItemReceived::fromArray($data),
+            'Defective' => Defective::fromArray($data),
+            'DidNotLikeItem' => DidNotLikeItem::fromArray($data),
+            'FitCompatibilityIssue' => FitCompatibilityIssue::fromArray($data),
+            'FoundBetterPrice' => FoundBetterPrice::fromArray($data),
+            'ItemMiscategorized' => ItemMiscategorized::fromArray($data),
+            'ItemNotPickedUp' => ItemNotPickedUp::fromArray($data),
+            'MissingParts' => MissingParts::fromArray($data),
+            'NoLongerNeedItem' => NoLongerNeedItem::fromArray($data),
+            'NotAsDescribed' => NotAsDescribed::fromArray($data),
+            'OrderedAccidentally' => OrderedAccidentally::fromArray($data),
+            'OrderedWrongSize' => OrderedWrongSize::fromArray($data),
+            'OtherReturnReason' => OtherReturnReason::fromArray($data),
+            'ReturnReasonUndisclosed' => ReturnReasonUndisclosed::fromArray($data),
+            'WrongItemReceived' => WrongItemReceived::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

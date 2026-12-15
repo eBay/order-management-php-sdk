@@ -22,7 +22,7 @@ readonly class ItemNotReceivedInquiry
 {
     public function __construct(
         public ?string $inquiryId = null,
-        public ?OrderInquiryStatus $status = null,
+        public OrderInquiryStatus|OrderInquiryClosed|OrderInquiryOpen|null $status = null,
         public ?string $createdAt = null,
         public ?string $closedAt = null,
         public ?string $initiator = null,

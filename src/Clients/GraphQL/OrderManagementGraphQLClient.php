@@ -135,7 +135,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::APPEND_SELLER_RETURN_RESPONSE_RULE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -146,7 +148,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::APPEND_SELLER_RETURN_TO_ADDRESS_RULE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -157,7 +161,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::APPROVE_CONTRACT_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -168,7 +174,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::APPROVE_RETURN(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -179,7 +187,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::ATTACH_RETURN_SHIPMENT_LABEL(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -190,7 +200,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::BULK_UPDATE_ITEM_COMMITMENT_TAGS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -201,7 +213,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::BULK_UPDATE_ORDER_TAGS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -212,7 +226,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::BULK_UPDATE_PURCHASE_QUOTES(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -223,7 +239,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::COMMIT_TO_PURCHASE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -234,7 +252,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::CONTRACT_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -245,7 +265,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::CREATE_ITEM_COMMITMENT_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -256,7 +278,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::CREATE_ORDER_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -267,7 +291,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::CREATE_PURCHASE_QUOTE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -278,7 +304,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::CREATE_PURCHASE_QUOTE_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -289,7 +317,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::DECLINE_CONTRACT_CANCELLATION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -300,7 +330,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::DECLINE_RETURN(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -311,7 +343,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::DELETE_SELLER_RETURN_RULE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -322,7 +356,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::ITEM_COMMITMENTS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -333,7 +369,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::ITEM_COMMITMENTS_BY_IDS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -344,7 +382,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::MARK_ITEM_COMMITMENTS_PAID(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -355,7 +395,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::MARK_ORDERS_PAID(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -366,7 +408,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::ORDER_INQUIRY(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -377,18 +421,23 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::ORDER_LINE_ITEMS_BY_IDS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
         return OrderLineItemsByIdsOutput::fromArray($data['orderLineItemsByIds'] ?? []);
     }
 
-    public function orderReturn(OrderReturnInput $input, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\OrderReturn\OrderReturn|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\OrderReturn\ReturnNotFoundError
+    public function orderReturn(OrderReturnInput $input, string $scenario, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\OrderReturn\OrderReturn|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\OrderReturn\ReturnNotFoundError
     {
         $data = $this->dynamic->execute(
             ReturnOperations::ORDER_RETURN(),
-            $input->toVariables(),
+            [
+                'input' => (object)$input->toArray(),
+                'scenario' => $scenario,
+            ],
             $accessToken,
             $requestOptions
         );
@@ -399,7 +448,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::ORDERS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -410,7 +461,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ItemCommitmentOperations::ORDERS_BY_IDS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -421,7 +474,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::PROCESS_ORDER_INQUIRY_REFUND(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -432,18 +487,23 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::PROCESS_RETURN_REFUND(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
         return ProcessReturnRefundOutput::fromArray($data['processReturnRefund'] ?? []);
     }
 
-    public function proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput $input, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\MultipleRefundTermsNotAllowedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\OrderReturn|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ProposeKeepItemWithPartialRefundInputValidationError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnActionNotPermittedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnLineItemNotFoundError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnNotFoundError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnRefundTermsRequiredError
+    public function proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput $input, string $scenario, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\MultipleRefundTermsNotAllowedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\OrderReturn|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ProposeKeepItemWithPartialRefundInputValidationError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnActionNotPermittedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnLineItemNotFoundError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnNotFoundError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\ProposeKeepItemWithPartialRefund\ReturnRefundTermsRequiredError
     {
         $data = $this->dynamic->execute(
             ReturnOperations::PROPOSE_KEEP_ITEM_WITH_PARTIAL_REFUND(),
-            $input->toVariables(),
+            [
+                'input' => (object)$input->toArray(),
+                'scenario' => $scenario,
+            ],
             $accessToken,
             $requestOptions
         );
@@ -454,7 +514,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::PROVIDE_RMA_NUMBER(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -465,7 +527,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::PROVIDE_SHIPMENT_INFO_FOR_ITEM_NOT_RECEIVED_INQUIRY(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -476,7 +540,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::PURCHASE_QUOTE_LINE_ITEMS_BY_IDS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -487,7 +553,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::PURCHASE_QUOTES(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -498,7 +566,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::PURCHASE_QUOTES_BY_IDS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -509,7 +579,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::RECORD_RETURN_LABEL_SENT_OFFLINE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -520,7 +592,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::RECORD_RETURN_RECEIVED(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -531,7 +605,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             PurchaseQuoteOperations::REQUEST_PURCHASE_QUOTE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -542,7 +618,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             CancellationOperations::SELLER_CONTRACT_CANCELLATIONS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -553,18 +631,23 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::SELLER_ORDER_INQUIRIES(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
         return SellerOrderInquiriesOutput::fromArray($data['sellerOrderInquiries'] ?? []);
     }
 
-    public function sellerOrderReturns(SellerOrderReturnsInput $input, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnActionNotPermittedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidDateRangeError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidPageSizeError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidSearchInputError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\SellerOrderReturns
+    public function sellerOrderReturns(SellerOrderReturnsInput $input, string $scenario, ?string $accessToken = null, ?RequestOptions $requestOptions = null): \EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnActionNotPermittedError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidDateRangeError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidPageSizeError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\ReturnInvalidSearchInputError|\EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns\SellerOrderReturns
     {
         $data = $this->dynamic->execute(
             ReturnOperations::SELLER_ORDER_RETURNS(),
-            $input->toVariables(),
+            [
+                'input' => (object)$input->toArray(),
+                'scenario' => $scenario,
+            ],
             $accessToken,
             $requestOptions
         );
@@ -575,7 +658,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::SELLER_RETURN_PREFERENCE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -586,7 +671,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::SEND_ORDER_INQUIRY_MESSAGE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -597,7 +684,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::SEND_RETURN_MESSAGE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -608,7 +697,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             InquiryOperations::SUBMIT_ORDER_INQUIRY_REFERRAL(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -619,7 +710,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::SUBMIT_RETURN_REFERRAL(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -630,7 +723,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RETURN_RESPONSE_RULE_CONDITION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -641,7 +736,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RETURN_RESPONSE_RULES_PRIORITIES(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -652,7 +749,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RETURN_RULE_STATUS(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -663,7 +762,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RETURN_TO_ADDRESS_RULE_CONDITION(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -674,7 +775,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RETURN_TO_ADDRESS_RULES_PRIORITIES(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );
@@ -685,7 +788,9 @@ final class OrderManagementGraphQLClient
     {
         $data = $this->dynamic->execute(
             ReturnOperations::UPDATE_SELLER_RMA_PREFERENCE(),
-            ['input' => (object)$input->toArray()],
+            [
+                'input' => (object)$input->toArray(),
+            ],
             $accessToken,
             $requestOptions
         );

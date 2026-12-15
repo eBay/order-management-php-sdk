@@ -26,11 +26,16 @@ readonly class ReturnToAddressRoutingStrategy
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnToNearestSellerAddressStrategy|ReturnToOriginalShipFromAddressStrategy|ReturnToSpecificAddressStrategy
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnToNearestSellerAddressStrategy' => ReturnToNearestSellerAddressStrategy::fromArray($data),
+            'ReturnToOriginalShipFromAddressStrategy' => ReturnToOriginalShipFromAddressStrategy::fromArray($data),
+            'ReturnToSpecificAddressStrategy' => ReturnToSpecificAddressStrategy::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

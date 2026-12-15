@@ -28,9 +28,6 @@ readonly class Input
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             ordersFirstPage: isset($data['ordersFirstPage']) ? OrdersFirstPageInput::fromArray($data['ordersFirstPage']) : null,
             ordersPage: isset($data['ordersPage']) ? PageInfoInput::fromArray($data['ordersPage']) : null,

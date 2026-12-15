@@ -26,11 +26,16 @@ readonly class DeclineCancellationViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CancellationShippedDateViolation|CancellationShippingCarrierCodeViolation|CancellationTrackingNumberViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'CancellationShippedDateViolation' => CancellationShippedDateViolation::fromArray($data),
+            'CancellationShippingCarrierCodeViolation' => CancellationShippingCarrierCodeViolation::fromArray($data),
+            'CancellationTrackingNumberViolation' => CancellationTrackingNumberViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

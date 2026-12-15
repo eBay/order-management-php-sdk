@@ -21,8 +21,12 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\ProcessOrderInqui
 readonly class OrderInquiryStatus
 {
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|OrderInquiryClosed|OrderInquiryOpen
     {
-        return new self();
+        return match ($data['__typename'] ?? null) {
+            'OrderInquiryClosed' => OrderInquiryClosed::fromArray($data),
+            'OrderInquiryOpen' => OrderInquiryOpen::fromArray($data),
+            default => new self(),
+        };
     }
 }

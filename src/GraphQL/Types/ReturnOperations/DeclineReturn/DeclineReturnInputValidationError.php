@@ -23,7 +23,7 @@ readonly class DeclineReturnInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var DeclineReturnInputViolation[] */
+        /** @var (DeclineReturnInputViolation|ReturnNoteViolation)[] */
         public array $violations = [],
     ) {}
 

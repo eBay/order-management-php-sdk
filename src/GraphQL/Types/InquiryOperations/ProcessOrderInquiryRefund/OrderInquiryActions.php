@@ -22,7 +22,7 @@ readonly class OrderInquiryActions
 {
     public function __construct(
         public ?OrderInquiryRespondByAction $respondByAction = null,
-        /** @var OrderInquiryAction[] */
+        /** @var (OrderInquiryAction|OrderInquiryCloseAction|OrderInquiryProvideInfoAction|OrderInquiryReferralAction|OrderInquiryRefundAction)[] */
         public array $secondaryActions = [],
     ) {}
 

@@ -23,7 +23,7 @@ readonly class AttachReturnShipmentLabelInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var AttachReturnShipmentLabelInputViolation[] */
+        /** @var (AttachReturnShipmentLabelInputViolation|ReturnShippingCarrierNameViolation|ReturnTrackingNumberViolation)[] */
         public array $violations = [],
     ) {}
 

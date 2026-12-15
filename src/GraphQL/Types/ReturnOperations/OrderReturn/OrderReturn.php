@@ -25,7 +25,7 @@ readonly class OrderReturn
         public ?string $requester = null,
         public ?string $requestedAt = null,
         public ?string $closedAt = null,
-        public ?ReturnStatus $status = null,
+        public ReturnStatus|ReturnCancelled|ReturnClosed|ReturnDeclined|ReturnOpen|ReturnRequested|null $status = null,
         /** @var ReturnLineItem[] */
         public array $returnLineItems = [],
         public ?ReturnNegotiation $returnNegotiation = null,

@@ -23,7 +23,7 @@ readonly class SendOrderInquiryMessageInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var SendOrderInquiryMessageInputViolation[] */
+        /** @var (SendOrderInquiryMessageInputViolation|OrderInquiryMessageFieldViolation)[] */
         public array $violations = [],
     ) {}
 

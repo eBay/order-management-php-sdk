@@ -23,7 +23,7 @@ readonly class RecordReturnLabelSentOfflineInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var RecordReturnLabelSentOfflineInputViolation[] */
+        /** @var (RecordReturnLabelSentOfflineInputViolation|ReturnShippingCarrierNameViolation|ReturnTrackingNumberViolation)[] */
         public array $violations = [],
     ) {}
 

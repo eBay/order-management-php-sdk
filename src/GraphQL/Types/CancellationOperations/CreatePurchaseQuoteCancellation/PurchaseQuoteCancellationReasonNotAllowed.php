@@ -21,8 +21,11 @@ namespace EBay\OrderManagement\GraphQL\Types\CancellationOperations\CreatePurcha
 readonly class PurchaseQuoteCancellationReasonNotAllowed
 {
     public function __construct(
-        /** @var ContractCancellationReason[] */
+        /** @var (ContractCancellationReason|BuyerRequestedCancellation|ContractPlacedByMistakeCancellation|FoundCheaperPriceCancellation|IncorrectPaymentMethodCancellation|IncorrectShippingAddressCancellation|IncorrectShippingMethodCancellation|LateDeliveryCancellation|NeedItemToBeShippedCancellation|OtherCancellation|OutOfStockCancellation|PickupUnavailableCancellation|RemorseCancellation|ShippingAddressIssuesCancellation|UndisclosedCancellation|UnpaidContractCancellation)[] */
         public array $availableReasons = [],
+        public ?string $code = null,
+        public ?string $displayMessage = null,
+        public ?string $purchaseQuoteId = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -30,6 +33,9 @@ readonly class PurchaseQuoteCancellationReasonNotAllowed
     {
         return new self(
             availableReasons: array_map(fn($item) => ContractCancellationReason::fromArray($item), $data['availableReasons'] ?? []),
+            code: $data['code'] ?? null,
+            displayMessage: $data['displayMessage'] ?? null,
+            purchaseQuoteId: $data['purchaseQuoteId'] ?? null,
         );
     }
 }

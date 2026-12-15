@@ -26,11 +26,14 @@ readonly class ProvideRmaNumberInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnRmaNumberViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnRmaNumberViolation' => ReturnRmaNumberViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

@@ -26,11 +26,18 @@ readonly class ReturnStatus
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnCancelled|ReturnClosed|ReturnDeclined|ReturnOpen|ReturnRequested
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnCancelled' => ReturnCancelled::fromArray($data),
+            'ReturnClosed' => ReturnClosed::fromArray($data),
+            'ReturnDeclined' => ReturnDeclined::fromArray($data),
+            'ReturnOpen' => ReturnOpen::fromArray($data),
+            'ReturnRequested' => ReturnRequested::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

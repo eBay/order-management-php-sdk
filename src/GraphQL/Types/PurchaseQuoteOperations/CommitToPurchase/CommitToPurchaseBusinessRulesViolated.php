@@ -23,7 +23,7 @@ readonly class CommitToPurchaseBusinessRulesViolated
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var CommitmentBusinessRuleViolation[] */
+        /** @var (CommitmentBusinessRuleViolation|CommitmentAdultVerificationRequiredViolation|CommitmentBuyerAccountPolicyViolation|CommitmentBuyerAccountRestrictionViolation|CommitmentBuyerBlockedBySellerViolation|CommitmentBuyerEligibilityViolation|CommitmentBuyerItemCountLimitViolation|CommitmentBuyerLowFeedbackScoreViolation|CommitmentBuyerUpiStrikeViolation|CommitmentBuyerValidationViolation|CommitmentDailyDealItemLimitReachedViolation|CommitmentDefaultBusinessRuleViolation|CommitmentHoldByResolutionViolation|CommitmentItemNotEligibleViolation|CommitmentItemSalePendingViolation|CommitmentPriceMismatchViolation|CommitmentPrivacyUserAgreementNotAcceptedViolation|CommitmentPrivateSaleViolation|CommitmentSaleHasEndedViolation|CommitmentSelfPurchaseViolation|CommitmentSellerStoreOnVacationViolation|CommitmentShipToLocationExclusionViolation)[] */
         public array $violations = [],
     ) {}
 

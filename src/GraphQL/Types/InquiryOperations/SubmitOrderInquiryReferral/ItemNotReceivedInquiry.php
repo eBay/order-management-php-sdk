@@ -22,7 +22,7 @@ readonly class ItemNotReceivedInquiry
 {
     public function __construct(
         public ?string $inquiryId = null,
-        public ?OrderInquiryStatus $status = null,
+        public OrderInquiryStatus|OrderInquiryClosed|OrderInquiryOpen|null $status = null,
         public ?string $createdAt = null,
         public ?string $closedAt = null,
         public ?string $initiator = null,
@@ -36,6 +36,10 @@ readonly class ItemNotReceivedInquiry
         public array $cases = [],
         /** @var Refund[] */
         public array $refunds = [],
+        /** @var OrderInquiryInformation[] */
+        public array $providedInformation = [],
+        /** @var (OrderInquiryInformationRequested|ShipmentTrackingInformationRequested|SignatureConfirmationRequested)[] */
+        public array $requestedInformation = [],
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -53,6 +57,8 @@ readonly class ItemNotReceivedInquiry
             sellerAvailableActions: isset($data['sellerAvailableActions']) ? OrderInquiryActions::fromArray($data['sellerAvailableActions']) : null,
             cases: array_map(fn($item) => PostPurchaseCase::fromArray($item), $data['cases'] ?? []),
             refunds: array_map(fn($item) => Refund::fromArray($item), $data['refunds'] ?? []),
+            providedInformation: array_map(fn($item) => OrderInquiryInformation::fromArray($item), $data['providedInformation'] ?? []),
+            requestedInformation: array_map(fn($item) => OrderInquiryInformationRequested::fromArray($item), $data['requestedInformation'] ?? []),
         );
     }
 }

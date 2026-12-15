@@ -1,5 +1,23 @@
 # ChangeLog
 
+## 0.4.0 (12/15/2026)
+
+### Breaking changes
+
+- `orderReturn()`, `sellerOrderReturns()` and `proposeKeepItemWithPartialRefund()` take the `ExchangeAmountScenario` value as their own `string $scenario` parameter. It is no longer a property of their input classes, and their `toVariables()` methods are removed.
+- GraphQL input classes' `fromArray()` no longer unwraps data nested under an `input` key. Pass the input object's fields directly.
+
+- The following operations changed signature on `OrderManagementGraphQLClient`:
+| Operation | Previous signature | New signature |
+| --- | --- | --- |
+| `orderReturn` | `orderReturn(OrderReturnInput input, ?string accessToken, ?RequestOptions requestOptions)` | `orderReturn(OrderReturnInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+| `proposeKeepItemWithPartialRefund` | `proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput input, ?string accessToken, ?RequestOptions requestOptions)` | `proposeKeepItemWithPartialRefund(ProposeKeepItemWithPartialRefundInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+| `sellerOrderReturns` | `sellerOrderReturns(SellerOrderReturnsInput input, ?string accessToken, ?RequestOptions requestOptions)` | `sellerOrderReturns(SellerOrderReturnsInput input, string scenario, ?string accessToken, ?RequestOptions requestOptions)` |
+
+### Fixed
+
+- GraphQL fields typed as an interface now decode as the concrete class named by `__typename`. For example, `declineReturn()` returned the base `ReturnStatus` for a closed return; it now returns `ReturnClosed`. This covers the return, cancellation and inquiry status, reason and action types, among others. Data without `__typename`, or with a type the SDK does not know, still decodes as the base class.
+
 ## 0.3.1 (12/11/2026)
 
 ### Security

@@ -26,11 +26,17 @@ readonly class ReturnOfferStatus
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnOfferAccepted|ReturnOfferDeclined|ReturnOfferExpired|ReturnOfferPending
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnOfferAccepted' => ReturnOfferAccepted::fromArray($data),
+            'ReturnOfferDeclined' => ReturnOfferDeclined::fromArray($data),
+            'ReturnOfferExpired' => ReturnOfferExpired::fromArray($data),
+            'ReturnOfferPending' => ReturnOfferPending::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

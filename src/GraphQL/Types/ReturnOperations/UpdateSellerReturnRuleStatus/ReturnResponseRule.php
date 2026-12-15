@@ -24,8 +24,8 @@ readonly class ReturnResponseRule
         public ?string $ruleId = null,
         public ?string $name = null,
         public ?int $priority = null,
-        public ?SellerReturnRuleStatus $status = null,
-        public ?ReturnResponseStrategy $responseStrategy = null,
+        public SellerReturnRuleStatus|ReturnRuleDisabledStatus|ReturnRuleEnabledStatus|null $status = null,
+        public ReturnResponseStrategy|ReturnResponseKeepItemStrategy|ReturnResponseReturnItemStrategy|null $responseStrategy = null,
         public ?ReturnRuleConditionSet $conditionSet = null,
     ) {}
 

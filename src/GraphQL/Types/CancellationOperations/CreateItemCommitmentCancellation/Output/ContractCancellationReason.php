@@ -26,11 +26,28 @@ readonly class ContractCancellationReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|BuyerRequestedCancellation|ContractPlacedByMistakeCancellation|FoundCheaperPriceCancellation|IncorrectPaymentMethodCancellation|IncorrectShippingAddressCancellation|IncorrectShippingMethodCancellation|LateDeliveryCancellation|NeedItemToBeShippedCancellation|OtherCancellation|OutOfStockCancellation|PickupUnavailableCancellation|RemorseCancellation|ShippingAddressIssuesCancellation|UndisclosedCancellation|UnpaidContractCancellation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'BuyerRequestedCancellation' => BuyerRequestedCancellation::fromArray($data),
+            'ContractPlacedByMistakeCancellation' => ContractPlacedByMistakeCancellation::fromArray($data),
+            'FoundCheaperPriceCancellation' => FoundCheaperPriceCancellation::fromArray($data),
+            'IncorrectPaymentMethodCancellation' => IncorrectPaymentMethodCancellation::fromArray($data),
+            'IncorrectShippingAddressCancellation' => IncorrectShippingAddressCancellation::fromArray($data),
+            'IncorrectShippingMethodCancellation' => IncorrectShippingMethodCancellation::fromArray($data),
+            'LateDeliveryCancellation' => LateDeliveryCancellation::fromArray($data),
+            'NeedItemToBeShippedCancellation' => NeedItemToBeShippedCancellation::fromArray($data),
+            'OtherCancellation' => OtherCancellation::fromArray($data),
+            'OutOfStockCancellation' => OutOfStockCancellation::fromArray($data),
+            'PickupUnavailableCancellation' => PickupUnavailableCancellation::fromArray($data),
+            'RemorseCancellation' => RemorseCancellation::fromArray($data),
+            'ShippingAddressIssuesCancellation' => ShippingAddressIssuesCancellation::fromArray($data),
+            'UndisclosedCancellation' => UndisclosedCancellation::fromArray($data),
+            'UnpaidContractCancellation' => UnpaidContractCancellation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

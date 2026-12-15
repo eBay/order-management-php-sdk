@@ -21,8 +21,13 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\SendOrderInquiryM
 readonly class PostPurchaseCaseStatus
 {
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|PostPurchaseCaseClosed|PostPurchaseCaseOnHold|PostPurchaseCaseOpen
     {
-        return new self();
+        return match ($data['__typename'] ?? null) {
+            'PostPurchaseCaseClosed' => PostPurchaseCaseClosed::fromArray($data),
+            'PostPurchaseCaseOnHold' => PostPurchaseCaseOnHold::fromArray($data),
+            'PostPurchaseCaseOpen' => PostPurchaseCaseOpen::fromArray($data),
+            default => new self(),
+        };
     }
 }

@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\CancellationOperations\SellerContra
 readonly class SellerContractCancellationsSuccess
 {
     public function __construct(
-        /** @var ContractCancellation[] */
+        /** @var (ContractCancellation|ItemCommitmentCancellation|OrderCancellation|PurchaseQuoteCancellation)[] */
         public array $contractCancellations = [],
         public ?Pagination $pagination = null,
     ) {}

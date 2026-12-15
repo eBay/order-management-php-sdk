@@ -23,7 +23,7 @@ readonly class OrderCancellationEligibilityError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var OrderCancellationIneligibilityReason[] */
+        /** @var (OrderCancellationIneligibilityReason|CancellationOrderIneligible|OrderCancellationConflictWithWindowElapsed|OrderCancellationExistsConflict|OrderCancellationReasonNotAllowed)[] */
         public array $ineligibilityReasons = [],
     ) {}
 

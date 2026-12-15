@@ -26,25 +26,28 @@ readonly class OrderInquiry
         public ?string $initiator = null,
         public ?string $inquiryId = null,
         public ?string $responder = null,
-        public ?OrderInquiryStatus $status = null,
+        public OrderInquiryStatus|OrderInquiryClosed|OrderInquiryOpen|null $status = null,
         /** @var OrderInquiryInformation[] */
         public array $providedInformation = [],
-        /** @var OrderInquiryInformationRequested[] */
+        /** @var (OrderInquiryInformationRequested|ShipmentTrackingInformationRequested|SignatureConfirmationRequested)[] */
         public array $requestedInformation = [],
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ItemNotReceivedInquiry
     {
-        return new self(
-            closedAt: $data['closedAt'] ?? null,
-            createdAt: $data['createdAt'] ?? null,
-            initiator: $data['initiator'] ?? null,
-            inquiryId: $data['inquiryId'] ?? null,
-            responder: $data['responder'] ?? null,
-            status: isset($data['status']) ? OrderInquiryStatus::fromArray($data['status']) : null,
-            providedInformation: array_map(fn($item) => OrderInquiryInformation::fromArray($item), $data['providedInformation'] ?? []),
-            requestedInformation: array_map(fn($item) => OrderInquiryInformationRequested::fromArray($item), $data['requestedInformation'] ?? []),
-        );
+        return match ($data['__typename'] ?? null) {
+            'ItemNotReceivedInquiry' => ItemNotReceivedInquiry::fromArray($data),
+            default => new self(
+                closedAt: $data['closedAt'] ?? null,
+                createdAt: $data['createdAt'] ?? null,
+                initiator: $data['initiator'] ?? null,
+                inquiryId: $data['inquiryId'] ?? null,
+                responder: $data['responder'] ?? null,
+                status: isset($data['status']) ? OrderInquiryStatus::fromArray($data['status']) : null,
+                providedInformation: array_map(fn($item) => OrderInquiryInformation::fromArray($item), $data['providedInformation'] ?? []),
+                requestedInformation: array_map(fn($item) => OrderInquiryInformationRequested::fromArray($item), $data['requestedInformation'] ?? []),
+            ),
+        };
     }
 }

@@ -24,19 +24,14 @@ readonly class Input
         /** @var KeepItemPartialRefundTermInput[] */
         public array $keepItemPartialRefundTerms,
         public string $returnId,
-        public string $scenario,
     ) {}
 
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             keepItemPartialRefundTerms: array_map(fn($item) => KeepItemPartialRefundTermInput::fromArray($item), $data['keepItemPartialRefundTerms']),
             returnId: $data['returnId'],
-            scenario: $data['scenario'],
         );
     }
 
@@ -47,17 +42,5 @@ readonly class Input
                 'keepItemPartialRefundTerms' => array_map(fn(KeepItemPartialRefundTermInput $item) => $item->toArray(), $this->keepItemPartialRefundTerms),
                 'returnId' => $this->returnId,
         ];
-    }
-
-    /** @return array<string, mixed> */
-    public function toVariables(): array
-    {
-        return array_filter(
-            [
-                'input' => (object)$this->toArray(),
-            'scenario' => $this->scenario,
-            ],
-            static fn($value) => $value !== null,
-        );
     }
 }

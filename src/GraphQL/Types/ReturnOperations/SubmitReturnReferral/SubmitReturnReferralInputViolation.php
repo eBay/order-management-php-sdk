@@ -26,11 +26,14 @@ readonly class SubmitReturnReferralInputViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ReturnReferralReasonViolation
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayMessage: $data['displayMessage'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ReturnReferralReasonViolation' => ReturnReferralReasonViolation::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayMessage: $data['displayMessage'] ?? null,
+            ),
+        };
     }
 }

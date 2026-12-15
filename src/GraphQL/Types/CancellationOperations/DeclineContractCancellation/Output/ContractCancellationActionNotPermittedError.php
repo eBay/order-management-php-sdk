@@ -23,7 +23,7 @@ readonly class ContractCancellationActionNotPermittedError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ContractCancellationAction[] */
+        /** @var (ContractCancellationAction|ApproveContractCancellationAction|DeclineContractCancellationAction|RetryRefundContractCancellationAction)[] */
         public array $availableActions = [],
     ) {}
 

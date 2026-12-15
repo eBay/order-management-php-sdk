@@ -23,7 +23,7 @@ readonly class SubmitReturnReferralInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var SubmitReturnReferralInputViolation[] */
+        /** @var (SubmitReturnReferralInputViolation|ReturnReferralReasonViolation)[] */
         public array $violations = [],
     ) {}
 

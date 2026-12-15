@@ -21,12 +21,12 @@ namespace EBay\OrderManagement\GraphQL\Types\ReturnOperations\AppendSellerReturn
 readonly class ReturnToAddressRule
 {
     public function __construct(
-        public ?ReturnToAddressRoutingStrategy $addressRoutingStrategy = null,
+        public ReturnToAddressRoutingStrategy|ReturnToNearestSellerAddressStrategy|ReturnToOriginalShipFromAddressStrategy|ReturnToSpecificAddressStrategy|null $addressRoutingStrategy = null,
         public ?ReturnRuleConditionSet $conditionSet = null,
         public ?string $name = null,
         public ?int $priority = null,
         public ?string $ruleId = null,
-        public ?SellerReturnRuleStatus $status = null,
+        public SellerReturnRuleStatus|ReturnRuleDisabledStatus|ReturnRuleEnabledStatus|null $status = null,
     ) {}
 
     /** @param array<string, mixed> $data */

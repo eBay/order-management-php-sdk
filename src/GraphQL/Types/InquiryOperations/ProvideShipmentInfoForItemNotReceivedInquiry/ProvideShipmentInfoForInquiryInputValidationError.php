@@ -23,7 +23,7 @@ readonly class ProvideShipmentInfoForInquiryInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ProvideShipmentInfoForInquiryInputViolation[] */
+        /** @var (ProvideShipmentInfoForInquiryInputViolation|OrderInquiryShippingCarrierNameViolation|OrderInquiryTrackingNumberFieldViolation)[] */
         public array $violations = [],
     ) {}
 

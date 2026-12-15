@@ -26,11 +26,17 @@ readonly class OrderInquiryAction
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|OrderInquiryCloseAction|OrderInquiryProvideInfoAction|OrderInquiryReferralAction|OrderInquiryRefundAction
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'OrderInquiryCloseAction' => OrderInquiryCloseAction::fromArray($data),
+            'OrderInquiryProvideInfoAction' => OrderInquiryProvideInfoAction::fromArray($data),
+            'OrderInquiryReferralAction' => OrderInquiryReferralAction::fromArray($data),
+            'OrderInquiryRefundAction' => OrderInquiryRefundAction::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

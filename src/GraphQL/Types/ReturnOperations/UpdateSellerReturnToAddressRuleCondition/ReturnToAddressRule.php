@@ -24,8 +24,8 @@ readonly class ReturnToAddressRule
         public ?string $ruleId = null,
         public ?string $name = null,
         public ?int $priority = null,
-        public ?SellerReturnRuleStatus $status = null,
-        public ?ReturnToAddressRoutingStrategy $addressRoutingStrategy = null,
+        public SellerReturnRuleStatus|ReturnRuleDisabledStatus|ReturnRuleEnabledStatus|null $status = null,
+        public ReturnToAddressRoutingStrategy|ReturnToNearestSellerAddressStrategy|ReturnToOriginalShipFromAddressStrategy|ReturnToSpecificAddressStrategy|null $addressRoutingStrategy = null,
         public ?ReturnRuleConditionSet $conditionSet = null,
     ) {}
 

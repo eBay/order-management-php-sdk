@@ -23,7 +23,7 @@ readonly class PurchaseQuoteCancellationEligibilityError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var PurchaseQuoteCancellationIneligibilityReason[] */
+        /** @var (PurchaseQuoteCancellationIneligibilityReason|CancellationPurchaseQuoteIneligible|PurchaseQuoteCancellationConflictWithWindowElapsed|PurchaseQuoteCancellationExistsConflict|PurchaseQuoteCancellationReasonNotAllowed)[] */
         public array $ineligibilityReasons = [],
     ) {}
 

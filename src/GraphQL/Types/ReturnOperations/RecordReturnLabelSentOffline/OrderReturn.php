@@ -22,7 +22,7 @@ readonly class OrderReturn
 {
     public function __construct(
         public ?string $returnId = null,
-        public ?ReturnStatus $status = null,
+        public ReturnStatus|ReturnCancelled|ReturnClosed|ReturnDeclined|ReturnOpen|ReturnRequested|null $status = null,
         public ?string $closedAt = null,
         public ?string $requestedAt = null,
         public ?string $requester = null,

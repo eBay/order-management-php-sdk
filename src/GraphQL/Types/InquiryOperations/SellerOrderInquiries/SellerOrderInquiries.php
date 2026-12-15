@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\InquiryOperations\SellerOrderInquir
 readonly class SellerOrderInquiries
 {
     public function __construct(
-        /** @var OrderInquiry[] */
+        /** @var (OrderInquiry|ItemNotReceivedInquiry)[] */
         public array $orderInquiries = [],
         public ?Pagination $pagination = null,
     ) {}

@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\ReturnOperations\SellerOrderReturns
 readonly class PostPurchaseListingRelistTask
 {
     public function __construct(
-        public ?PostPurchaseRelistTaskStatus $relistStatus = null,
+        public PostPurchaseRelistTaskStatus|PostPurchaseRelistTaskCompleted|PostPurchaseRelistTaskFailed|PostPurchaseRelistTaskInitiated|null $relistStatus = null,
         public ?ListingReference $relistedListing = null,
     ) {}
 

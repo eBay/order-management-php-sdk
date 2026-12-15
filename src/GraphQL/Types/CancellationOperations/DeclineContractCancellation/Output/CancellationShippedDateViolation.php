@@ -22,6 +22,8 @@ readonly class CancellationShippedDateViolation
 {
     public function __construct(
         public ?CancellationShippedDateConstraint $constraint = null,
+        public ?string $code = null,
+        public ?string $displayMessage = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -29,6 +31,8 @@ readonly class CancellationShippedDateViolation
     {
         return new self(
             constraint: isset($data['constraint']) ? CancellationShippedDateConstraint::fromArray($data['constraint']) : null,
+            code: $data['code'] ?? null,
+            displayMessage: $data['displayMessage'] ?? null,
         );
     }
 }

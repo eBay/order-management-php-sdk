@@ -25,10 +25,33 @@ readonly class CommitmentBusinessRuleViolation
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|CommitmentAdultVerificationRequiredViolation|CommitmentBuyerAccountPolicyViolation|CommitmentBuyerAccountRestrictionViolation|CommitmentBuyerBlockedBySellerViolation|CommitmentBuyerEligibilityViolation|CommitmentBuyerItemCountLimitViolation|CommitmentBuyerLowFeedbackScoreViolation|CommitmentBuyerUpiStrikeViolation|CommitmentBuyerValidationViolation|CommitmentDailyDealItemLimitReachedViolation|CommitmentDefaultBusinessRuleViolation|CommitmentHoldByResolutionViolation|CommitmentItemNotEligibleViolation|CommitmentItemSalePendingViolation|CommitmentPriceMismatchViolation|CommitmentPrivacyUserAgreementNotAcceptedViolation|CommitmentPrivateSaleViolation|CommitmentSaleHasEndedViolation|CommitmentSelfPurchaseViolation|CommitmentSellerStoreOnVacationViolation|CommitmentShipToLocationExclusionViolation
     {
-        return new self(
-            ruleDescription: $data['ruleDescription'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'CommitmentAdultVerificationRequiredViolation' => CommitmentAdultVerificationRequiredViolation::fromArray($data),
+            'CommitmentBuyerAccountPolicyViolation' => CommitmentBuyerAccountPolicyViolation::fromArray($data),
+            'CommitmentBuyerAccountRestrictionViolation' => CommitmentBuyerAccountRestrictionViolation::fromArray($data),
+            'CommitmentBuyerBlockedBySellerViolation' => CommitmentBuyerBlockedBySellerViolation::fromArray($data),
+            'CommitmentBuyerEligibilityViolation' => CommitmentBuyerEligibilityViolation::fromArray($data),
+            'CommitmentBuyerItemCountLimitViolation' => CommitmentBuyerItemCountLimitViolation::fromArray($data),
+            'CommitmentBuyerLowFeedbackScoreViolation' => CommitmentBuyerLowFeedbackScoreViolation::fromArray($data),
+            'CommitmentBuyerUpiStrikeViolation' => CommitmentBuyerUpiStrikeViolation::fromArray($data),
+            'CommitmentBuyerValidationViolation' => CommitmentBuyerValidationViolation::fromArray($data),
+            'CommitmentDailyDealItemLimitReachedViolation' => CommitmentDailyDealItemLimitReachedViolation::fromArray($data),
+            'CommitmentDefaultBusinessRuleViolation' => CommitmentDefaultBusinessRuleViolation::fromArray($data),
+            'CommitmentHoldByResolutionViolation' => CommitmentHoldByResolutionViolation::fromArray($data),
+            'CommitmentItemNotEligibleViolation' => CommitmentItemNotEligibleViolation::fromArray($data),
+            'CommitmentItemSalePendingViolation' => CommitmentItemSalePendingViolation::fromArray($data),
+            'CommitmentPriceMismatchViolation' => CommitmentPriceMismatchViolation::fromArray($data),
+            'CommitmentPrivacyUserAgreementNotAcceptedViolation' => CommitmentPrivacyUserAgreementNotAcceptedViolation::fromArray($data),
+            'CommitmentPrivateSaleViolation' => CommitmentPrivateSaleViolation::fromArray($data),
+            'CommitmentSaleHasEndedViolation' => CommitmentSaleHasEndedViolation::fromArray($data),
+            'CommitmentSelfPurchaseViolation' => CommitmentSelfPurchaseViolation::fromArray($data),
+            'CommitmentSellerStoreOnVacationViolation' => CommitmentSellerStoreOnVacationViolation::fromArray($data),
+            'CommitmentShipToLocationExclusionViolation' => CommitmentShipToLocationExclusionViolation::fromArray($data),
+            default => new self(
+                ruleDescription: $data['ruleDescription'] ?? null,
+            ),
+        };
     }
 }

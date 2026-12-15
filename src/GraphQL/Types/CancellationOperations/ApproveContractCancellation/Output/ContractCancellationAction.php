@@ -26,11 +26,16 @@ readonly class ContractCancellationAction
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self
+    public static function fromArray(array $data): self|ApproveContractCancellationAction|DeclineContractCancellationAction|RetryRefundContractCancellationAction
     {
-        return new self(
-            code: $data['code'] ?? null,
-            displayText: $data['displayText'] ?? null,
-        );
+        return match ($data['__typename'] ?? null) {
+            'ApproveContractCancellationAction' => ApproveContractCancellationAction::fromArray($data),
+            'DeclineContractCancellationAction' => DeclineContractCancellationAction::fromArray($data),
+            'RetryRefundContractCancellationAction' => RetryRefundContractCancellationAction::fromArray($data),
+            default => new self(
+                code: $data['code'] ?? null,
+                displayText: $data['displayText'] ?? null,
+            ),
+        };
     }
 }

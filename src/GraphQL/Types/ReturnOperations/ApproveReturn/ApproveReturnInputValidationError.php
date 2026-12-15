@@ -23,7 +23,7 @@ readonly class ApproveReturnInputValidationError
     public function __construct(
         public ?string $errorCode = null,
         public ?string $errorMessage = null,
-        /** @var ApproveReturnInputViolation[] */
+        /** @var (ApproveReturnInputViolation|ReturnNoteViolation)[] */
         public array $violations = [],
     ) {}
 

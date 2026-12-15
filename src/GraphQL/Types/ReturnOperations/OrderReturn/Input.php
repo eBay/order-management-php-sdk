@@ -22,18 +22,13 @@ readonly class Input
 {
     public function __construct(
         public string $returnId,
-        public string $scenario,
     ) {}
 
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        if (isset($data['input']) && is_array($data['input'])) {
-            $data = array_merge($data['input'], $data);
-        }
         return new self(
             returnId: $data['returnId'],
-            scenario: $data['scenario'],
         );
     }
 
@@ -43,17 +38,5 @@ readonly class Input
         return [
                 'returnId' => $this->returnId,
         ];
-    }
-
-    /** @return array<string, mixed> */
-    public function toVariables(): array
-    {
-        return array_filter(
-            [
-                'input' => (object)$this->toArray(),
-            'scenario' => $this->scenario,
-            ],
-            static fn($value) => $value !== null,
-        );
     }
 }

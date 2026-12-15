@@ -24,6 +24,8 @@ readonly class CancellationShippingCarrierCodeViolation
         public ?CancellationShippingCarrierCodeConstraint $constraint = null,
         public ?bool $exceededLength = null,
         public ?bool $containsInvalidCharacters = null,
+        public ?string $code = null,
+        public ?string $displayMessage = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -33,6 +35,8 @@ readonly class CancellationShippingCarrierCodeViolation
             constraint: isset($data['constraint']) ? CancellationShippingCarrierCodeConstraint::fromArray($data['constraint']) : null,
             exceededLength: $data['exceededLength'] ?? null,
             containsInvalidCharacters: $data['containsInvalidCharacters'] ?? null,
+            code: $data['code'] ?? null,
+            displayMessage: $data['displayMessage'] ?? null,
         );
     }
 }

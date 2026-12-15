@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\CancellationOperations\ApproveContr
 readonly class ApproveContractCancellationSuccess
 {
     public function __construct(
-        public ?ContractCancellation $contractCancellation = null,
+        public ContractCancellation|ItemCommitmentCancellation|OrderCancellation|PurchaseQuoteCancellation|null $contractCancellation = null,
     ) {}
 
     /** @param array<string, mixed> $data */

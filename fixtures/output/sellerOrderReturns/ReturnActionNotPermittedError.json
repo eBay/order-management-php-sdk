@@ -1,7 +1,0 @@
-{
-  "sellerOrderReturns": {
-    "__typename": "ReturnActionNotPermittedError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World"
-  }
-}

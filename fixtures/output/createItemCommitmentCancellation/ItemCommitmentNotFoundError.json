@@ -1,8 +1,0 @@
-{
-  "createItemCommitmentCancellation": {
-    "__typename": "ItemCommitmentNotFoundError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World",
-    "itemCommitmentId": "11bb46eb-d938-4189-b5c5-ecbab248b462"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "proposeKeepItemWithPartialRefund": {
-    "__typename": "ReturnRefundTermsRequiredError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World"
-  }
-}

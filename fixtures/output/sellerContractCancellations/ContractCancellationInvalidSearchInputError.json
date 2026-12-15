@@ -1,7 +1,0 @@
-{
-  "sellerContractCancellations": {
-    "__typename": "ContractCancellationInvalidSearchInputError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "createReturnRuleListingGroup": {
-    "__typename": "ReturnRuleFeatureNotEnabledError",
-    "errorMessage": "Hello World",
-    "errorCode": "Hello World"
-  }
-}

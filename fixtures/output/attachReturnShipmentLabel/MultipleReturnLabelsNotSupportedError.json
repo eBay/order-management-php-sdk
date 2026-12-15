@@ -1,7 +1,0 @@
-{
-  "attachReturnShipmentLabel": {
-    "__typename": "MultipleReturnLabelsNotSupportedError",
-    "errorCode": "Hello World",
-    "errorMessage": "Hello World"
-  }
-}

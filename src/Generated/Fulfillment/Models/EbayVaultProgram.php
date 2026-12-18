@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains details on the fulfillment type.
+ * This type contains details on the PSA Vault (formerly called eBay Vault) fulfillment type.
 */
 class EbayVaultProgram implements AdditionalDataHolder, Parsable 
 {
@@ -32,7 +32,7 @@ class EbayVaultProgram implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var EbayVaultFulfillmentTypeEnum|null $fulfillmentType This field specifies how an eBay vault order will be fulfilled. Supported options are:<ul><li><strong>Seller to Vault</strong>: The order will be shipped by the seller to an authenticator.</li><li><strong>Vault to Vault</strong>: The order will be shipped from an eBay vault to the buyer's vault.</li><li><strong>Vault to Buyer</strong>: The order will be shipped from an eBay vault to the buyer's shipping address.</li></ul>
+     * @var EbayVaultFulfillmentTypeEnum|null $fulfillmentType This field specifies how a PSA Vault order will be fulfilled. See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders.ebayvaultfulfillmenttypeenum" target="_blank ">EbayVaultFulfillmentTypeEnum</a> type for the descriptions of each of the fulfillment types.
     */
     private ?EbayVaultFulfillmentTypeEnum $fulfillmentType = null;
     
@@ -72,7 +72,7 @@ class EbayVaultProgram implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fulfillmentType property value. This field specifies how an eBay vault order will be fulfilled. Supported options are:<ul><li><strong>Seller to Vault</strong>: The order will be shipped by the seller to an authenticator.</li><li><strong>Vault to Vault</strong>: The order will be shipped from an eBay vault to the buyer's vault.</li><li><strong>Vault to Buyer</strong>: The order will be shipped from an eBay vault to the buyer's shipping address.</li></ul>
+     * Gets the fulfillmentType property value. This field specifies how a PSA Vault order will be fulfilled. See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders.ebayvaultfulfillmenttypeenum" target="_blank ">EbayVaultFulfillmentTypeEnum</a> type for the descriptions of each of the fulfillment types.
      * @return EbayVaultFulfillmentTypeEnum|null
     */
     public function getFulfillmentType(): ?EbayVaultFulfillmentTypeEnum {
@@ -97,7 +97,7 @@ class EbayVaultProgram implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fulfillmentType property value. This field specifies how an eBay vault order will be fulfilled. Supported options are:<ul><li><strong>Seller to Vault</strong>: The order will be shipped by the seller to an authenticator.</li><li><strong>Vault to Vault</strong>: The order will be shipped from an eBay vault to the buyer's vault.</li><li><strong>Vault to Buyer</strong>: The order will be shipped from an eBay vault to the buyer's shipping address.</li></ul>
+     * Sets the fulfillmentType property value. This field specifies how a PSA Vault order will be fulfilled. See the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders.ebayvaultfulfillmenttypeenum" target="_blank ">EbayVaultFulfillmentTypeEnum</a> type for the descriptions of each of the fulfillment types.
      * @param EbayVaultFulfillmentTypeEnum|null $value Value to set for the fulfillmentType property.
     */
     public function setFulfillmentType(?EbayVaultFulfillmentTypeEnum $value): void {

@@ -57,12 +57,12 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     private ?string $closedDate = null;
     
     /**
-     * @var array<DisputeEvidence>|null $evidence This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.<br><br>This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * @var array<DisputeEvidence>|null $evidence This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
     */
     private ?array $evidence = null;
     
     /**
-     * @var array<EvidenceRequest>|null $evidenceRequests This container is returned if one or more evidence documents are being requested from the seller.
+     * @var array<EvidenceRequest>|null $evidenceRequests This array is returned if one or more evidence documents are being requested from the seller.
     */
     private ?array $evidenceRequests = null;
     
@@ -77,7 +77,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     private ?array $monetaryTransactions = null;
     
     /**
-     * @var string|null $note This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br>This field is limited to 1000 characters.
+     * @var string|null $note This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br><strong>Max Length</strong>: 1000 characters.
     */
     private ?string $note = null;
     
@@ -196,7 +196,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the evidence property value. This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.<br><br>This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * Gets the evidence property value. This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      * @return array<DisputeEvidence>|null
     */
     public function getEvidence(): ?array {
@@ -204,7 +204,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the evidenceRequests property value. This container is returned if one or more evidence documents are being requested from the seller.
+     * Gets the evidenceRequests property value. This array is returned if one or more evidence documents are being requested from the seller.
      * @return array<EvidenceRequest>|null
     */
     public function getEvidenceRequests(): ?array {
@@ -258,7 +258,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br>This field is limited to 1000 characters.
+     * Gets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br><strong>Max Length</strong>: 1000 characters.
      * @return string|null
     */
     public function getNote(): ?string {
@@ -422,7 +422,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the evidence property value. This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.<br><br>This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * Sets the evidence property value. This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      * @param array<DisputeEvidence>|null $value Value to set for the evidence property.
     */
     public function setEvidence(?array $value): void {
@@ -430,7 +430,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the evidenceRequests property value. This container is returned if one or more evidence documents are being requested from the seller.
+     * Sets the evidenceRequests property value. This array is returned if one or more evidence documents are being requested from the seller.
      * @param array<EvidenceRequest>|null $value Value to set for the evidenceRequests property.
     */
     public function setEvidenceRequests(?array $value): void {
@@ -454,7 +454,7 @@ class PaymentDispute implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br>This field is limited to 1000 characters.
+     * Sets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.<br><br><strong>Max Length</strong>: 1000 characters.
      * @param string|null $value Value to set for the note property.
     */
     public function setNote(?string $value): void {

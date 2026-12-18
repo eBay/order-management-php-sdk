@@ -48,7 +48,7 @@ class AppointmentDetails implements AdditionalDataHolder, Parsable
     private ?AppointmentStatusEnum $appointmentStatus = null;
     
     /**
-     * @var AppointmentTypeEnum|null $appointmentType The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
+     * @var AppointmentTypeEnum|null $appointmentType The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time).
     */
     private ?AppointmentTypeEnum $appointmentType = null;
     
@@ -111,7 +111,7 @@ class AppointmentDetails implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the appointmentType property value. The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
+     * Gets the appointmentType property value. The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time).
      * @return AppointmentTypeEnum|null
     */
     public function getAppointmentType(): ?AppointmentTypeEnum {
@@ -197,7 +197,7 @@ class AppointmentDetails implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the appointmentType property value. The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time). Required for tire installation.
+     * Sets the appointmentType property value. The type of appointment. <code>MACRO</code> appointments only have a start time (not bounded with end time). <code>TIME_SLOT</code> appointments have a period (both start time and end time).
      * @param AppointmentTypeEnum|null $value Value to set for the appointmentType property.
     */
     public function setAppointmentType(?AppointmentTypeEnum $value): void {

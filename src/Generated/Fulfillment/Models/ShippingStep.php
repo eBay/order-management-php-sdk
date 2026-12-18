@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains shipping information for a fulfillment, including the shipping carrier, the shipping service option, the shipment destination, and the Global Shipping Program reference ID.
+ * This type contains shipping information for a fulfillment, including the shipping carrier, the shipping service option, the shipment destination, and the international shipping provider reference ID.
 */
 class ShippingStep implements AdditionalDataHolder, Parsable 
 {
@@ -32,22 +32,22 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $shippingCarrierCode The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Trading API's <a href="https://developer.ebay.com/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call can be used to retrieve the latest shipping carrier and shipping service option enumeration values.</span>
+     * @var string|null $shippingCarrierCode The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingcarriers " target="_blank">getShippingCarriers</a> method can be used to retrieve the latest shipping carrier codes for a marketplace/country.</span>
     */
     private ?string $shippingCarrierCode = null;
     
     /**
-     * @var string|null $shippingServiceCode The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Trading API's <strong>GeteBayDetails</strong> call to retrieve the latest shipping carrier and shipping service option enumeration values. When making the <a href="/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call, include the <strong>DetailName</strong> field in the request payload and set its value to <code>ShippingServiceDetails</code>. Each valid shipping service option (returned in <strong>ShippingServiceDetails.ShippingService</strong> field) and corresponding shipping carrier (returned in <strong>ShippingServiceDetails.ShippingCarrier</strong> field) is returned in response payload.</span>
+     * @var string|null $shippingServiceCode The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingservices" target="_blank">getShippingServices</a> method to retrieve the latest shipping service codes for a marketplace/country.</span>
     */
     private ?string $shippingServiceCode = null;
     
     /**
-     * @var ExtendedContact|null $shipTo This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For Digitally Delivered Goods (DDG), this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For a Global Shipping Program shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address. For more information, see <a href="/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html" target="_blank">Addressing Shipments</a>.</span>
+     * @var ExtendedContact|null $shipTo This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For digital items, this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For an eBay International Shipping shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.</span>
     */
     private ?ExtendedContact $shipTo = null;
     
     /**
-     * @var string|null $shipToReferenceId This is the unique identifer of the Global Shipping Program (GSP) shipment. This field is only returned if the line item is being shipped via GSP (the value of the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field will be <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider. <br><br>Example: "Reference #1234567890123456" <br><br><span class="tablenote"><strong>Note:</strong> This value is the same as the <strong>ShipToAddress.ReferenceID</strong> value returned by the Trading API's GetOrders call.</span>
+     * @var string|null $shipToReferenceId This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field is returned as <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
     */
     private ?string $shipToReferenceId = null;
     
@@ -90,7 +90,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the shippingCarrierCode property value. The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Trading API's <a href="https://developer.ebay.com/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call can be used to retrieve the latest shipping carrier and shipping service option enumeration values.</span>
+     * Gets the shippingCarrierCode property value. The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingcarriers " target="_blank">getShippingCarriers</a> method can be used to retrieve the latest shipping carrier codes for a marketplace/country.</span>
      * @return string|null
     */
     public function getShippingCarrierCode(): ?string {
@@ -98,7 +98,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the shippingServiceCode property value. The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Trading API's <strong>GeteBayDetails</strong> call to retrieve the latest shipping carrier and shipping service option enumeration values. When making the <a href="/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call, include the <strong>DetailName</strong> field in the request payload and set its value to <code>ShippingServiceDetails</code>. Each valid shipping service option (returned in <strong>ShippingServiceDetails.ShippingService</strong> field) and corresponding shipping carrier (returned in <strong>ShippingServiceDetails.ShippingCarrier</strong> field) is returned in response payload.</span>
+     * Gets the shippingServiceCode property value. The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingservices" target="_blank">getShippingServices</a> method to retrieve the latest shipping service codes for a marketplace/country.</span>
      * @return string|null
     */
     public function getShippingServiceCode(): ?string {
@@ -106,7 +106,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the shipTo property value. This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For Digitally Delivered Goods (DDG), this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For a Global Shipping Program shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address. For more information, see <a href="/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html" target="_blank">Addressing Shipments</a>.</span>
+     * Gets the shipTo property value. This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For digital items, this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For an eBay International Shipping shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.</span>
      * @return ExtendedContact|null
     */
     public function getShipTo(): ?ExtendedContact {
@@ -114,7 +114,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the shipToReferenceId property value. This is the unique identifer of the Global Shipping Program (GSP) shipment. This field is only returned if the line item is being shipped via GSP (the value of the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field will be <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider. <br><br>Example: "Reference #1234567890123456" <br><br><span class="tablenote"><strong>Note:</strong> This value is the same as the <strong>ShipToAddress.ReferenceID</strong> value returned by the Trading API's GetOrders call.</span>
+     * Gets the shipToReferenceId property value. This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field is returned as <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      * @return string|null
     */
     public function getShipToReferenceId(): ?string {
@@ -142,7 +142,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the shippingCarrierCode property value. The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Trading API's <a href="https://developer.ebay.com/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call can be used to retrieve the latest shipping carrier and shipping service option enumeration values.</span>
+     * Sets the shippingCarrierCode property value. The unique identifier of the shipping carrier being used to ship the line item. <br><br><span class="tablenote"><strong>Note:</strong> The Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingcarriers " target="_blank">getShippingCarriers</a> method can be used to retrieve the latest shipping carrier codes for a marketplace/country.</span>
      * @param string|null $value Value to set for the shippingCarrierCode property.
     */
     public function setShippingCarrierCode(?string $value): void {
@@ -150,7 +150,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the shippingServiceCode property value. The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Trading API's <strong>GeteBayDetails</strong> call to retrieve the latest shipping carrier and shipping service option enumeration values. When making the <a href="/devzone/XML/docs/Reference/eBay/GeteBayDetails.html " target="_blank">GeteBayDetails</a> call, include the <strong>DetailName</strong> field in the request payload and set its value to <code>ShippingServiceDetails</code>. Each valid shipping service option (returned in <strong>ShippingServiceDetails.ShippingService</strong> field) and corresponding shipping carrier (returned in <strong>ShippingServiceDetails.ShippingCarrier</strong> field) is returned in response payload.</span>
+     * Sets the shippingServiceCode property value. The unique identifier of the shipping service option being used to ship the line item.<br><br><span class="tablenote"><strong>Note:</strong> Use the Metadata API's <a href="/develop/api/sell/metadata_api#sell-metadata_api-shipping:marketplace-getshippingservices" target="_blank">getShippingServices</a> method to retrieve the latest shipping service codes for a marketplace/country.</span>
      * @param string|null $value Value to set for the shippingServiceCode property.
     */
     public function setShippingServiceCode(?string $value): void {
@@ -158,7 +158,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the shipTo property value. This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For Digitally Delivered Goods (DDG), this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For a Global Shipping Program shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address. For more information, see <a href="/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html" target="_blank">Addressing Shipments</a>.</span>
+     * Sets the shipTo property value. This container consists of shipping and contact information about the individual or organization to whom the fulfillment package will be shipped.<br><span class="tablenote"><strong>Note:</strong> When <strong>FulfillmentInstructionsType</strong> is <code>FULFILLED_BY_EBAY</code>, there will be no <strong>shipTo</strong> address displayed.</span><br><span class="tablenote"><strong>Note:</strong> For digital items, this address is the same as the Buyer's Registration Address.</span><br><span class="tablenote"><strong>Note:</strong> For an eBay International Shipping shipment, this is the address of the international shipping provider's domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.</span>
      * @param ExtendedContact|null $value Value to set for the shipTo property.
     */
     public function setShipTo(?ExtendedContact $value): void {
@@ -166,7 +166,7 @@ class ShippingStep implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the shipToReferenceId property value. This is the unique identifer of the Global Shipping Program (GSP) shipment. This field is only returned if the line item is being shipped via GSP (the value of the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field will be <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider. <br><br>Example: "Reference #1234567890123456" <br><br><span class="tablenote"><strong>Note:</strong> This value is the same as the <strong>ShipToAddress.ReferenceID</strong> value returned by the Trading API's GetOrders call.</span>
+     * Sets the shipToReferenceId property value. This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the <strong>fulfillmentStartInstructions.ebaySupportedFulfillment</strong> field is returned as <code>true</code>. The international shipping provider uses the <strong>shipToReferenceId</strong> value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. <br><br>Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      * @param string|null $value Value to set for the shipToReferenceId property.
     */
     public function setShipToReferenceId(?string $value): void {

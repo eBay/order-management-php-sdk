@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the details for creating a fulfillment for an order.
+ * This type contains the details for creating a fulfillment for an order. Use this type with <strong>createShippingFulfillment</strong> to create the initial fulfillment for a shipment/package, or to replace the originally submitted fulfillment details. To create an additional fulfillment that coexists with an existing one, use <strong>createAdditionalShippingFulfillment</strong> instead.
 */
 class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsable 
 {

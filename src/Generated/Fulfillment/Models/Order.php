@@ -34,7 +34,7 @@ class Order implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var Buyer|null $buyer This container consists of information about the order's buyer. At this time, only the buyer's eBay user ID is returned, but it's possible that more buyer information can be added to this container in the future.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
+     * @var Buyer|null $buyer This container consists of information about the order's buyer. <br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
     */
     private ?Buyer $buyer = null;
     
@@ -59,12 +59,12 @@ class Order implements AdditionalDataHolder, Parsable
     private ?bool $ebayCollectAndRemitTax = null;
     
     /**
-     * @var array<string>|null $fulfillmentHrefs This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * @var array<string>|null $fulfillmentHrefs This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with <strong>createAdditionalShippingFulfillment</strong>).
     */
     private ?array $fulfillmentHrefs = null;
     
     /**
-     * @var array<FulfillmentStartInstruction>|null $fulfillmentStartInstructions This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.</span>
+     * @var array<FulfillmentStartInstruction>|null $fulfillmentStartInstructions This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications.</span>
     */
     private ?array $fulfillmentStartInstructions = null;
     
@@ -104,12 +104,12 @@ class Order implements AdditionalDataHolder, Parsable
     private ?PricingSummary $pricingSummary = null;
     
     /**
-     * @var Program|null $program This container is returned for orders that are eligible for eBay's Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the <code>fulfillmentStartInstructions.shippingStep.shipTo</code> container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * @var Program|null $program This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
     */
     private ?Program $program = null;
     
     /**
-     * @var string|null $salesRecordReference An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A <strong>salesRecordReference</strong> number is only generated and returned at the order level, and not at the order line item level.<br><br> In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * @var string|null $salesRecordReference This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
     */
     private ?string $salesRecordReference = null;
     
@@ -153,7 +153,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the buyer property value. This container consists of information about the order's buyer. At this time, only the buyer's eBay user ID is returned, but it's possible that more buyer information can be added to this container in the future.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
+     * Gets the buyer property value. This container consists of information about the order's buyer. <br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
      * @return Buyer|null
     */
     public function getBuyer(): ?Buyer {
@@ -229,7 +229,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fulfillmentHrefs property value. This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * Gets the fulfillmentHrefs property value. This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with <strong>createAdditionalShippingFulfillment</strong>).
      * @return array<string>|null
     */
     public function getFulfillmentHrefs(): ?array {
@@ -237,7 +237,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.</span>
+     * Gets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications.</span>
      * @return array<FulfillmentStartInstruction>|null
     */
     public function getFulfillmentStartInstructions(): ?array {
@@ -301,7 +301,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the program property value. This container is returned for orders that are eligible for eBay's Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the <code>fulfillmentStartInstructions.shippingStep.shipTo</code> container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * Gets the program property value. This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      * @return Program|null
     */
     public function getProgram(): ?Program {
@@ -309,7 +309,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the salesRecordReference property value. An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A <strong>salesRecordReference</strong> number is only generated and returned at the order level, and not at the order line item level.<br><br> In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * Gets the salesRecordReference property value. This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      * @return string|null
     */
     public function getSalesRecordReference(): ?string {
@@ -376,7 +376,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the buyer property value. This container consists of information about the order's buyer. At this time, only the buyer's eBay user ID is returned, but it's possible that more buyer information can be added to this container in the future.<br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
+     * Sets the buyer property value. This container consists of information about the order's buyer. <br><br><span class="tablenote"><strong>Note:</strong> Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to <a href="/api-docs/static/data-handling-update.html" target="_blank">Data Handling Compliance</a>. </span>
      * @param Buyer|null $value Value to set for the buyer property.
     */
     public function setBuyer(?Buyer $value): void {
@@ -416,7 +416,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fulfillmentHrefs property value. This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * Sets the fulfillmentHrefs property value. This array contains a list of one or more <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment" target="_blank">getShippingFulfillment</a> call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with <strong>createAdditionalShippingFulfillment</strong>).
      * @param array<string>|null $value Value to set for the fulfillmentHrefs property.
     */
     public function setFulfillmentHrefs(?array $value): void {
@@ -424,7 +424,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.</span>
+     * Sets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer's and seller's eBay account preferences, the listing parameters, and the buyer's checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.<br><br><span class="tablenote"><strong>Note:</strong> Although this container is presented as an array, it currently returns only one set of fulfillment specifications.</span>
      * @param array<FulfillmentStartInstruction>|null $value Value to set for the fulfillmentStartInstructions property.
     */
     public function setFulfillmentStartInstructions(?array $value): void {
@@ -488,7 +488,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the program property value. This container is returned for orders that are eligible for eBay's Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the <code>fulfillmentStartInstructions.shippingStep.shipTo</code> container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * Sets the program property value. This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      * @param Program|null $value Value to set for the program property.
     */
     public function setProgram(?Program $value): void {
@@ -496,7 +496,7 @@ class Order implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the salesRecordReference property value. An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A <strong>salesRecordReference</strong> number is only generated and returned at the order level, and not at the order line item level.<br><br> In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * Sets the salesRecordReference property value. This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      * @param string|null $value Value to set for the salesRecordReference property.
     */
     public function setSalesRecordReference(?string $value): void {

@@ -42,7 +42,7 @@ class ExtendedContact implements AdditionalDataHolder, Parsable
     private ?Address $contactAddress = null;
     
     /**
-     * @var string|null $email This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no address is returned.<br><br><span class="tablenote"> <strong>Note:</strong> If returned, this field contains the email address of the buyer, even for Global Shipping Program shipments.<br><br>The <strong>email</strong> will not be returned for any order that is more than 90 days old.</span>
+     * @var string|null $email This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no email address is returned.
     */
     private ?string $email = null;
     
@@ -97,7 +97,7 @@ class ExtendedContact implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the email property value. This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no address is returned.<br><br><span class="tablenote"> <strong>Note:</strong> If returned, this field contains the email address of the buyer, even for Global Shipping Program shipments.<br><br>The <strong>email</strong> will not be returned for any order that is more than 90 days old.</span>
+     * Gets the email property value. This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no email address is returned.
      * @return string|null
     */
     public function getEmail(): ?string {
@@ -173,7 +173,7 @@ class ExtendedContact implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the email property value. This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no address is returned.<br><br><span class="tablenote"> <strong>Note:</strong> If returned, this field contains the email address of the buyer, even for Global Shipping Program shipments.<br><br>The <strong>email</strong> will not be returned for any order that is more than 90 days old.</span>
+     * Sets the email property value. This field contains the email address of the buyer. This address will be returned for up to 14 days from order creation. If an order is more than 14 days old, no email address is returned.
      * @param string|null $value Value to set for the email property.
     */
     public function setEmail(?string $value): void {

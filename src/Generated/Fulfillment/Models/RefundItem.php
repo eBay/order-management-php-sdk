@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+ * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
 */
 class RefundItem implements AdditionalDataHolder, Parsable 
 {
@@ -32,7 +32,7 @@ class RefundItem implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var LegacyReference|null $legacyReference This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a seller is using the<a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">getOrders</a> method of the <strong>Trading API</strong>.</span>
+     * @var LegacyReference|null $legacyReference This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a user is still using the legacy <a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">GetOrders</a> call of the <strong>Trading API</strong>.</span>
     */
     private ?LegacyReference $legacyReference = null;
     
@@ -84,7 +84,7 @@ class RefundItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a seller is using the<a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">getOrders</a> method of the <strong>Trading API</strong>.</span>
+     * Gets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a user is still using the legacy <a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">GetOrders</a> call of the <strong>Trading API</strong>.</span>
      * @return LegacyReference|null
     */
     public function getLegacyReference(): ?LegacyReference {
@@ -127,7 +127,7 @@ class RefundItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a seller is using the<a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">getOrders</a> method of the <strong>Trading API</strong>.</span>
+     * Sets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.<br><br>Either this container or the <strong>lineItemId</strong> field is needed to identify an individual order line item that will receive a refund. <br><br><span class="tablenote"><strong>Note:</strong> This container should <strong>only</strong> be used if a user is still using the legacy <a href="https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html" target="_blank">GetOrders</a> call of the <strong>Trading API</strong>.</span>
      * @param LegacyReference|null $value Value to set for the legacyReference property.
     */
     public function setLegacyReference(?LegacyReference $value): void {

@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window. These fields provide guidance for <i>eBay Guaranteed Delivery</i> as well as for non-guaranteed delivery.
+ * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window.
 */
 class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable 
 {
@@ -33,12 +33,12 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $destinationTimeZone This field is reserved for internal or future use. <!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. -->
+     * @var string|null $destinationTimeZone This field is reserved for internal or future use.
     */
     private ?string $destinationTimeZone = null;
     
     /**
-     * @var bool|null $guaranteedDelivery Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * @var bool|null $guaranteedDelivery This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
     */
     private ?bool $guaranteedDelivery = null;
     
@@ -58,7 +58,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     private ?DateTime $shipByDate = null;
     
     /**
-     * @var string|null $sourceTimeZone This field is reserved for internal or future use. <!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. -->
+     * @var string|null $sourceTimeZone This field is reserved for internal or future use.
     */
     private ?string $sourceTimeZone = null;
     
@@ -87,7 +87,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the destinationTimeZone property value. This field is reserved for internal or future use. <!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. -->
+     * Gets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @return string|null
     */
     public function getDestinationTimeZone(): ?string {
@@ -111,7 +111,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the guaranteedDelivery property value. Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * Gets the guaranteedDelivery property value. This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      * @return bool|null
     */
     public function getGuaranteedDelivery(): ?bool {
@@ -143,7 +143,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the sourceTimeZone property value. This field is reserved for internal or future use. <!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. -->
+     * Gets the sourceTimeZone property value. This field is reserved for internal or future use.
      * @return string|null
     */
     public function getSourceTimeZone(): ?string {
@@ -173,7 +173,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the destinationTimeZone property value. This field is reserved for internal or future use. <!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. -->
+     * Sets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @param string|null $value Value to set for the destinationTimeZone property.
     */
     public function setDestinationTimeZone(?string $value): void {
@@ -181,7 +181,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the guaranteedDelivery property value. Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * Sets the guaranteedDelivery property value. This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      * @param bool|null $value Value to set for the guaranteedDelivery property.
     */
     public function setGuaranteedDelivery(?bool $value): void {
@@ -213,7 +213,7 @@ class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the sourceTimeZone property value. This field is reserved for internal or future use. <!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. -->
+     * Sets the sourceTimeZone property value. This field is reserved for internal or future use.
      * @param string|null $value Value to set for the sourceTimeZone property.
     */
     public function setSourceTimeZone(?string $value): void {

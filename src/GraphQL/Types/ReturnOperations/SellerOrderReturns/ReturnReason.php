@@ -26,9 +26,10 @@ readonly class ReturnReason
     ) {}
 
     /** @param array<string, mixed> $data */
-    public static function fromArray(array $data): self|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|ReturnReasonUndisclosed|WrongItemReceived
+    public static function fromArray(array $data): self|ArrivedLate|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|PurchaseContractWithdrawal|ReturnReasonUndisclosed|WrongItemReceived
     {
         return match ($data['__typename'] ?? null) {
+            'ArrivedLate' => ArrivedLate::fromArray($data),
             'Counterfeit' => Counterfeit::fromArray($data),
             'DamagedItemReceived' => DamagedItemReceived::fromArray($data),
             'Defective' => Defective::fromArray($data),
@@ -43,6 +44,7 @@ readonly class ReturnReason
             'OrderedAccidentally' => OrderedAccidentally::fromArray($data),
             'OrderedWrongSize' => OrderedWrongSize::fromArray($data),
             'OtherReturnReason' => OtherReturnReason::fromArray($data),
+            'PurchaseContractWithdrawal' => PurchaseContractWithdrawal::fromArray($data),
             'ReturnReasonUndisclosed' => ReturnReasonUndisclosed::fromArray($data),
             'WrongItemReceived' => WrongItemReceived::fromArray($data),
             default => new self(

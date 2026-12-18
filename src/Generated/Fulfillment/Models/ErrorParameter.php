@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Used to specify information relevant to the end user/client.
+ * This type is used to identify an entity that caused or was a part of the error. An example of this would be an invalid eBay category ID for an operation that supports an eBay category ID as a path or query parameter.
 */
 class ErrorParameter implements AdditionalDataHolder, Parsable 
 {
@@ -32,12 +32,12 @@ class ErrorParameter implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $name The object of the error.
+     * @var string|null $name The type of entity associated with the error/warning.
     */
     private ?string $name = null;
     
     /**
-     * @var string|null $value The value of the object.
+     * @var string|null $value The corresponding value of the entity associated with the error/warning.
     */
     private ?string $value = null;
     
@@ -78,7 +78,7 @@ class ErrorParameter implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. The object of the error.
+     * Gets the name property value. The type of entity associated with the error/warning.
      * @return string|null
     */
     public function getName(): ?string {
@@ -86,7 +86,7 @@ class ErrorParameter implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the value property value. The value of the object.
+     * Gets the value property value. The corresponding value of the entity associated with the error/warning.
      * @return string|null
     */
     public function getValue(): ?string {
@@ -112,7 +112,7 @@ class ErrorParameter implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. The object of the error.
+     * Sets the name property value. The type of entity associated with the error/warning.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -120,7 +120,7 @@ class ErrorParameter implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the value property value. The value of the object.
+     * Sets the value property value. The corresponding value of the entity associated with the error/warning.
      * @param string|null $value Value to set for the value property.
     */
     public function setValue(?string $value): void {

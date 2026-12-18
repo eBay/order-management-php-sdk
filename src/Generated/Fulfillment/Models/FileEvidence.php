@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest a payment dispute.
+ * This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest or address a payment dispute.
 */
 class FileEvidence implements AdditionalDataHolder, Parsable 
 {

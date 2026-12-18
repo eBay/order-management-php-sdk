@@ -37,7 +37,7 @@ class ItemLocation implements AdditionalDataHolder, Parsable
     private ?CountryCodeEnum $countryCode = null;
     
     /**
-     * @var string|null $location Indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
+     * @var string|null $location This field indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
     */
     private ?string $location = null;
     
@@ -92,7 +92,7 @@ class ItemLocation implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the location property value. Indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
+     * Gets the location property value. This field indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
      * @return string|null
     */
     public function getLocation(): ?string {
@@ -135,7 +135,7 @@ class ItemLocation implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the location property value. Indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
+     * Sets the location property value. This field indicates the geographical location of the item (along with the values in the <strong>countryCode</strong> and <strong>postalCode</strong> fields).<br><br>This field provides city, province, state, or similar information.<br><br><span class="tablenote"><strong>Note:</strong> If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.</span>
      * @param string|null $value Value to set for the location property.
     */
     public function setLocation(?string $value): void {

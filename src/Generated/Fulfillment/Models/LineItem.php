@@ -32,7 +32,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<AppliedPromotion>|null $appliedPromotions This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * @var array<AppliedPromotion>|null $appliedPromotions This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
     */
     private ?array $appliedPromotions = null;
     
@@ -52,7 +52,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?DeliveryCost $deliveryCost = null;
     
     /**
-     * @var Amount|null $discountedLineItemCost The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * @var Amount|null $discountedLineItemCost The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
     */
     private ?Amount $discountedLineItemCost = null;
     
@@ -97,7 +97,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?Amount $lineItemCost = null;
     
     /**
-     * @var LineItemFulfillmentInstructions|null $lineItemFulfillmentInstructions This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an <em>eBay Guaranteed Delivery</em> order or a non-guaranteed delivery order.
+     * @var LineItemFulfillmentInstructions|null $lineItemFulfillmentInstructions This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
     */
     private ?LineItemFulfillmentInstructions $lineItemFulfillmentInstructions = null;
     
@@ -107,7 +107,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?LineItemFulfillmentStatusEnum $lineItemFulfillmentStatus = null;
     
     /**
-     * @var string|null $lineItemId This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * @var string|null $lineItemId This is the unique identifier of an eBay order line item.
     */
     private ?string $lineItemId = null;
     
@@ -122,7 +122,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?MarketplaceIdEnum $listingMarketplaceId = null;
     
     /**
-     * @var LineItemProperties|null $properties Contains information about the eBay programs, if any, under which the line item was listed.
+     * @var LineItemProperties|null $properties This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
     */
     private ?LineItemProperties $properties = null;
     
@@ -147,22 +147,22 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?array $refunds = null;
     
     /**
-     * @var string|null $sku Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller's eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * @var string|null $sku The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the <strong>GQL Listing API</strong> or <strong>Trading API</strong>. The <strong>Inventory API</strong> requires SKUs for single and multiple-SKU listings.
     */
     private ?string $sku = null;
     
     /**
-     * @var SoldFormatEnum|null $soldFormat The eBay listing type of the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
+     * @var SoldFormatEnum|null $soldFormat The listing type used to sell the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
     */
     private ?SoldFormatEnum $soldFormat = null;
     
     /**
-     * @var array<Tax>|null $taxes Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * @var array<Tax>|null $taxes This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
     */
     private ?array $taxes = null;
     
     /**
-     * @var string|null $title The title of the listing.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
+     * @var string|null $title The title of the listing that the line item belongs to.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
     */
     private ?string $title = null;
     
@@ -172,7 +172,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     private ?Amount $total = null;
     
     /**
-     * @var array<NameValuePair>|null $variationAspects An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
+     * @var array<NameValuePair>|null $variationAspects An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
     */
     private ?array $variationAspects = null;
     
@@ -201,7 +201,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the appliedPromotions property value. This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * Gets the appliedPromotions property value. This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      * @return array<AppliedPromotion>|null
     */
     public function getAppliedPromotions(): ?array {
@@ -233,7 +233,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * Gets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      * @return Amount|null
     */
     public function getDiscountedLineItemCost(): ?Amount {
@@ -344,7 +344,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an <em>eBay Guaranteed Delivery</em> order or a non-guaranteed delivery order.
+     * Gets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      * @return LineItemFulfillmentInstructions|null
     */
     public function getLineItemFulfillmentInstructions(): ?LineItemFulfillmentInstructions {
@@ -360,7 +360,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItemId property value. This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * Gets the lineItemId property value. This is the unique identifier of an eBay order line item.
      * @return string|null
     */
     public function getLineItemId(): ?string {
@@ -384,7 +384,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the properties property value. Contains information about the eBay programs, if any, under which the line item was listed.
+     * Gets the properties property value. This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      * @return LineItemProperties|null
     */
     public function getProperties(): ?LineItemProperties {
@@ -424,7 +424,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the sku property value. Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller's eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * Gets the sku property value. The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the <strong>GQL Listing API</strong> or <strong>Trading API</strong>. The <strong>Inventory API</strong> requires SKUs for single and multiple-SKU listings.
      * @return string|null
     */
     public function getSku(): ?string {
@@ -432,7 +432,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the soldFormat property value. The eBay listing type of the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
+     * Gets the soldFormat property value. The listing type used to sell the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
      * @return SoldFormatEnum|null
     */
     public function getSoldFormat(): ?SoldFormatEnum {
@@ -440,7 +440,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the taxes property value. Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * Gets the taxes property value. This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      * @return array<Tax>|null
     */
     public function getTaxes(): ?array {
@@ -448,7 +448,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the title property value. The title of the listing.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
+     * Gets the title property value. The title of the listing that the line item belongs to.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
      * @return string|null
     */
     public function getTitle(): ?string {
@@ -464,7 +464,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
+     * Gets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
      * @return array<NameValuePair>|null
     */
     public function getVariationAspects(): ?array {
@@ -517,7 +517,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the appliedPromotions property value. This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * Sets the appliedPromotions property value. This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      * @param array<AppliedPromotion>|null $value Value to set for the appliedPromotions property.
     */
     public function setAppliedPromotions(?array $value): void {
@@ -549,7 +549,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * Sets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      * @param Amount|null $value Value to set for the discountedLineItemCost property.
     */
     public function setDiscountedLineItemCost(?Amount $value): void {
@@ -621,7 +621,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an <em>eBay Guaranteed Delivery</em> order or a non-guaranteed delivery order.
+     * Sets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the 'ship-by date' and expected delivery windows that are based on the seller's stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      * @param LineItemFulfillmentInstructions|null $value Value to set for the lineItemFulfillmentInstructions property.
     */
     public function setLineItemFulfillmentInstructions(?LineItemFulfillmentInstructions $value): void {
@@ -637,7 +637,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItemId property value. This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * Sets the lineItemId property value. This is the unique identifier of an eBay order line item.
      * @param string|null $value Value to set for the lineItemId property.
     */
     public function setLineItemId(?string $value): void {
@@ -661,7 +661,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the properties property value. Contains information about the eBay programs, if any, under which the line item was listed.
+     * Sets the properties property value. This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      * @param LineItemProperties|null $value Value to set for the properties property.
     */
     public function setProperties(?LineItemProperties $value): void {
@@ -701,7 +701,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the sku property value. Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller's eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * Sets the sku property value. The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the <strong>GQL Listing API</strong> or <strong>Trading API</strong>. The <strong>Inventory API</strong> requires SKUs for single and multiple-SKU listings.
      * @param string|null $value Value to set for the sku property.
     */
     public function setSku(?string $value): void {
@@ -709,7 +709,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the soldFormat property value. The eBay listing type of the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
+     * Sets the soldFormat property value. The listing type used to sell the line item. The most common listing types are <code>AUCTION</code> and <code>FIXED_PRICE</code>.
      * @param SoldFormatEnum|null $value Value to set for the soldFormat property.
     */
     public function setSoldFormat(?SoldFormatEnum $value): void {
@@ -717,7 +717,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the taxes property value. Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * Sets the taxes property value. This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      * @param array<Tax>|null $value Value to set for the taxes property.
     */
     public function setTaxes(?array $value): void {
@@ -725,7 +725,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the title property value. The title of the listing.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
+     * Sets the title property value. The title of the listing that the line item belongs to.<br><br><span class="tablenote"><strong>Note:</strong> The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.</span>
      * @param string|null $value Value to set for the title property.
     */
     public function setTitle(?string $value): void {
@@ -741,7 +741,7 @@ class LineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
+     * Sets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as <code>color:blue</code> and <code>size:large</code>, and will only be returned for orders created from a multiple-variation listing.
      * @param array<NameValuePair>|null $value Value to set for the variationAspects property.
     */
     public function setVariationAspects(?array $value): void {

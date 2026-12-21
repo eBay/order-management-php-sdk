@@ -38,7 +38,7 @@ class CancelStatus implements AdditionalDataHolder, Parsable
     private ?DateTime $cancelledDate = null;
     
     /**
-     * @var array<CancelRequest>|null $cancelRequests This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> call:</strong> This array is returned fully populated with information about any cancellation requests.
+     * @var array<CancelRequest>|null $cancelRequests This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> method:</strong> This array is returned fully populated with information about any cancellation requests.
     */
     private ?array $cancelRequests = null;
     
@@ -80,7 +80,7 @@ class CancelStatus implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the cancelRequests property value. This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> call:</strong> This array is returned fully populated with information about any cancellation requests.
+     * Gets the cancelRequests property value. This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> method:</strong> This array is returned fully populated with information about any cancellation requests.
      * @return array<CancelRequest>|null
     */
     public function getCancelRequests(): ?array {
@@ -136,7 +136,7 @@ class CancelStatus implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the cancelRequests property value. This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> call:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> call:</strong> This array is returned fully populated with information about any cancellation requests.
+     * Sets the cancelRequests property value. This array contains details of one or more buyer requests to cancel the order. <br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders" target="_blank">getOrders</a> method:</strong>  This array is returned but is always empty.<br><br><strong>For the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder" target="_blank">getOrder</a> method:</strong> This array is returned fully populated with information about any cancellation requests.
      * @param array<CancelRequest>|null $value Value to set for the cancelRequests property.
     */
     public function setCancelRequests(?array $value): void {

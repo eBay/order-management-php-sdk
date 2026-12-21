@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * The base type used by the request payload of the issueRefund method.
+ * The base type used by the request payload of the <strong>issueRefund</strong> method.
 */
 class IssueRefundRequest implements AdditionalDataHolder, Parsable 
 {
@@ -32,7 +32,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $comment This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * @var string|null $comment This free-text field allows the seller to clarify why the refund is being issued to the buyer. <br><br><strong>Max Length</strong>: 1000
     */
     private ?string $comment = null;
     
@@ -47,7 +47,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     private ?ReasonForRefundEnum $reasonForRefund = null;
     
     /**
-     * @var array<RefundItem>|null $refundItems The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * @var array<RefundItem>|null $refundItems The <strong>refundItems</strong> array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
     */
     private ?array $refundItems = null;
     
@@ -76,7 +76,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * Gets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. <br><br><strong>Max Length</strong>: 1000
      * @return string|null
     */
     public function getComment(): ?string {
@@ -114,7 +114,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the refundItems property value. The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * Gets the refundItems property value. The <strong>refundItems</strong> array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
      * @return array<RefundItem>|null
     */
     public function getRefundItems(): ?array {
@@ -142,7 +142,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * Sets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. <br><br><strong>Max Length</strong>: 1000
      * @param string|null $value Value to set for the comment property.
     */
     public function setComment(?string $value): void {
@@ -166,7 +166,7 @@ class IssueRefundRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the refundItems property value. The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * Sets the refundItems property value. The <strong>refundItems</strong> array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the <strong>orderLevelRefundAmount</strong> container to specify the amount of the refund for the entire order.
      * @param array<RefundItem>|null $value Value to set for the refundItems property.
     */
     public function setRefundItems(?array $value): void {

@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains information about a sales promotion that is applied to a line item.
+ * This type contains information about an seller-created discount that is applied to a line item.
 */
 class AppliedPromotion implements AdditionalDataHolder, Parsable 
 {
@@ -32,17 +32,17 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $description A description of the applied sales promotion.
+     * @var string|null $description A description of the seller-created discount .
     */
     private ?string $description = null;
     
     /**
-     * @var Amount|null $discountAmount The monetary amount of the sales promotion.
+     * @var Amount|null $discountAmount The monetary amount of the discount that the buyer will receive.
     */
     private ?Amount $discountAmount = null;
     
     /**
-     * @var string|null $promotionId An eBay-generated unique identifier of the sales promotion.<br><br> Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
+     * @var string|null $promotionId An eBay-generated unique identifier of the seller-created discount.<br><br> Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
     */
     private ?string $promotionId = null;
     
@@ -71,7 +71,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the description property value. A description of the applied sales promotion.
+     * Gets the description property value. A description of the seller-created discount .
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -79,7 +79,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the discountAmount property value. The monetary amount of the sales promotion.
+     * Gets the discountAmount property value. The monetary amount of the discount that the buyer will receive.
      * @return Amount|null
     */
     public function getDiscountAmount(): ?Amount {
@@ -100,7 +100,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the promotionId property value. An eBay-generated unique identifier of the sales promotion.<br><br> Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
+     * Gets the promotionId property value. An eBay-generated unique identifier of the seller-created discount.<br><br> Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
      * @return string|null
     */
     public function getPromotionId(): ?string {
@@ -127,7 +127,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the description property value. A description of the applied sales promotion.
+     * Sets the description property value. A description of the seller-created discount .
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -135,7 +135,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the discountAmount property value. The monetary amount of the sales promotion.
+     * Sets the discountAmount property value. The monetary amount of the discount that the buyer will receive.
      * @param Amount|null $value Value to set for the discountAmount property.
     */
     public function setDiscountAmount(?Amount $value): void {
@@ -143,7 +143,7 @@ class AppliedPromotion implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the promotionId property value. An eBay-generated unique identifier of the sales promotion.<br><br> Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
+     * Sets the promotionId property value. An eBay-generated unique identifier of the seller-created discount.<br><br> Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API's <strong>createItemPromotion</strong> method.
      * @param string|null $value Value to set for the promotionId property.
     */
     public function setPromotionId(?string $value): void {

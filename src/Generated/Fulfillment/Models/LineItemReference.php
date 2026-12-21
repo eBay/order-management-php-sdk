@@ -37,7 +37,7 @@ class LineItemReference implements AdditionalDataHolder, Parsable
     private ?string $lineItemId = null;
     
     /**
-     * @var int|null $quantity This is the number of lineItems associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller. This must be a whole number greater than zero (0).<br><br><strong>Default:</strong> 1
+     * @var int|null $quantity This is the number of line items associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller.
     */
     private ?int $quantity = null;
     
@@ -86,7 +86,7 @@ class LineItemReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the quantity property value. This is the number of lineItems associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller. This must be a whole number greater than zero (0).<br><br><strong>Default:</strong> 1
+     * Gets the quantity property value. This is the number of line items associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller.
      * @return int|null
     */
     public function getQuantity(): ?int {
@@ -120,7 +120,7 @@ class LineItemReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the quantity property value. This is the number of lineItems associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller. This must be a whole number greater than zero (0).<br><br><strong>Default:</strong> 1
+     * Sets the quantity property value. This is the number of line items associated with the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber" target="_blank">trackingNumber</a> specified by the seller.
      * @param int|null $value Value to set for the quantity property.
     */
     public function setQuantity(?int $value): void {

@@ -47,7 +47,7 @@ class Program implements AdditionalDataHolder, Parsable
     private ?EbayShipping $ebayShipping = null;
     
     /**
-     * @var EbayVaultProgram|null $ebayVault This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * @var EbayVaultProgram|null $ebayVault This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
     */
     private ?EbayVaultProgram $ebayVault = null;
     
@@ -105,7 +105,7 @@ class Program implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the ebayVault property value. This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * Gets the ebayVault property value. This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      * @return EbayVaultProgram|null
     */
     public function getEbayVault(): ?EbayVaultProgram {
@@ -181,7 +181,7 @@ class Program implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the ebayVault property value. This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * Sets the ebayVault property value. This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      * @param EbayVaultProgram|null $value Value to set for the ebayVault property.
     */
     public function setEbayVault(?EbayVaultProgram $value): void {

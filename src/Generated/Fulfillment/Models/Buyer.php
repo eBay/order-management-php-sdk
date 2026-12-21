@@ -37,12 +37,7 @@ class Buyer implements AdditionalDataHolder, Parsable
     private ?ExtendedContact $buyerRegistrationAddress = null;
     
     /**
-     * @var array<ExternalId>|null $externalIds The external identifiers associated with the buyer.
-    */
-    private ?array $externalIds = null;
-    
-    /**
-     * @var TaxAddress|null $taxAddress This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> When using the eBay vault program, if an item is shipped to a vault, the tax address will be the vault address.</span>
+     * @var TaxAddress|null $taxAddress This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.</span>
     */
     private ?TaxAddress $taxAddress = null;
     
@@ -89,14 +84,6 @@ class Buyer implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the externalIds property value. The external identifiers associated with the buyer.
-     * @return array<ExternalId>|null
-    */
-    public function getExternalIds(): ?array {
-        return $this->externalIds;
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -104,7 +91,6 @@ class Buyer implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'buyerRegistrationAddress' => fn(ParseNode $n) => $o->setBuyerRegistrationAddress($n->getObjectValue([ExtendedContact::class, 'createFromDiscriminatorValue'])),
-            'externalIds' => fn(ParseNode $n) => $o->setExternalIds($n->getCollectionOfObjectValues([ExternalId::class, 'createFromDiscriminatorValue'])),
             'taxAddress' => fn(ParseNode $n) => $o->setTaxAddress($n->getObjectValue([TaxAddress::class, 'createFromDiscriminatorValue'])),
             'taxIdentifier' => fn(ParseNode $n) => $o->setTaxIdentifier($n->getObjectValue([TaxIdentifier::class, 'createFromDiscriminatorValue'])),
             'username' => fn(ParseNode $n) => $o->setUsername($n->getStringValue()),
@@ -112,7 +98,7 @@ class Buyer implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> When using the eBay vault program, if an item is shipped to a vault, the tax address will be the vault address.</span>
+     * Gets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.</span>
      * @return TaxAddress|null
     */
     public function getTaxAddress(): ?TaxAddress {
@@ -141,7 +127,6 @@ class Buyer implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('buyerRegistrationAddress', $this->getBuyerRegistrationAddress());
-        $writer->writeCollectionOfObjectValues('externalIds', $this->getExternalIds());
         $writer->writeObjectValue('taxAddress', $this->getTaxAddress());
         $writer->writeObjectValue('taxIdentifier', $this->getTaxIdentifier());
         $writer->writeStringValue('username', $this->getUsername());
@@ -165,15 +150,7 @@ class Buyer implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the externalIds property value. The external identifiers associated with the buyer.
-     * @param array<ExternalId>|null $value Value to set for the externalIds property.
-    */
-    public function setExternalIds(?array $value): void {
-        $this->externalIds = $value;
-    }
-
-    /**
-     * Sets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> When using the eBay vault program, if an item is shipped to a vault, the tax address will be the vault address.</span>
+     * Sets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.<br><br><span class="tablenote"><strong>Note:</strong> If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.</span>
      * @param TaxAddress|null $value Value to set for the taxAddress property.
     */
     public function setTaxAddress(?TaxAddress $value): void {

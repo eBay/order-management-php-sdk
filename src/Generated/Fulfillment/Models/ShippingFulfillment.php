@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the complete details of an existing fulfillment for an order.
+ * This type contains the complete details of an existing fulfillment for an order. An order can have multiple fulfillments; each one represents a separately created fulfillment/package.
 */
 class ShippingFulfillment implements AdditionalDataHolder, Parsable 
 {
@@ -33,7 +33,7 @@ class ShippingFulfillment implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $fulfillmentId The unique identifier of the fulfillment; for example, <code>9405509699937003457459</code>. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> call.
+     * @var string|null $fulfillmentId The unique identifier of the fulfillment. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> or <strong>createAdditionalShippingFulfillment</strong> call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
     */
     private ?string $fulfillmentId = null;
     
@@ -97,7 +97,7 @@ class ShippingFulfillment implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fulfillmentId property value. The unique identifier of the fulfillment; for example, <code>9405509699937003457459</code>. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> call.
+     * Gets the fulfillmentId property value. The unique identifier of the fulfillment. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> or <strong>createAdditionalShippingFulfillment</strong> call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      * @return string|null
     */
     public function getFulfillmentId(): ?string {
@@ -158,7 +158,7 @@ class ShippingFulfillment implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fulfillmentId property value. The unique identifier of the fulfillment; for example, <code>9405509699937003457459</code>. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> call.
+     * Sets the fulfillmentId property value. The unique identifier of the fulfillment. This eBay-generated value is created with a successful <strong>createShippingFulfillment</strong> or <strong>createAdditionalShippingFulfillment</strong> call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      * @param string|null $value Value to set for the fulfillmentId property.
     */
     public function setFulfillmentId(?string $value): void {

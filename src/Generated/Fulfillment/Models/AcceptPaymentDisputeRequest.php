@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type is used by base request of the <strong>acceptPaymentDispute</strong> method.
+ * This type is used by the base request of the <strong>acceptPaymentDispute</strong> method.
 */
 class AcceptPaymentDisputeRequest implements AdditionalDataHolder, Parsable 
 {

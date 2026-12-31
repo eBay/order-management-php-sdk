@@ -37,7 +37,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     private ?string $fileId = null;
     
     /**
-     * @var string|null $fileType The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * @var string|null $fileType The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
     */
     private ?string $fileType = null;
     
@@ -47,7 +47,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var string|null $uploadedDate The timestamp in this field shows the date/time when the seller uploaded the evidential document to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * @var string|null $uploadedDate The timestamp in this field shows the date/time when the seller uploaded the evidential file to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
     */
     private ?string $uploadedDate = null;
     
@@ -98,7 +98,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * Gets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      * @return string|null
     */
     public function getFileType(): ?string {
@@ -114,7 +114,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the uploadedDate property value. The timestamp in this field shows the date/time when the seller uploaded the evidential document to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Gets the uploadedDate property value. The timestamp in this field shows the date/time when the seller uploaded the evidential file to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @return string|null
     */
     public function getUploadedDate(): ?string {
@@ -150,7 +150,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * Sets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      * @param string|null $value Value to set for the fileType property.
     */
     public function setFileType(?string $value): void {
@@ -166,7 +166,7 @@ class FileInfo implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the uploadedDate property value. The timestamp in this field shows the date/time when the seller uploaded the evidential document to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Sets the uploadedDate property value. The timestamp in this field shows the date/time when the seller uploaded the evidential file to eBay. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @param string|null $value Value to set for the uploadedDate property.
     */
     public function setUploadedDate(?string $value): void {

@@ -53,7 +53,7 @@ class CancelRequest implements AdditionalDataHolder, Parsable
     private ?DateTime $cancelRequestedDate = null;
     
     /**
-     * @var string|null $cancelRequestId This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * @var string|null $cancelRequestId This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
     */
     private ?string $cancelRequestId = null;
     
@@ -119,7 +119,7 @@ class CancelRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the cancelRequestId property value. This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * Gets the cancelRequestId property value. This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      * @return string|null
     */
     public function getCancelRequestId(): ?string {
@@ -205,7 +205,7 @@ class CancelRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the cancelRequestId property value. This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * Sets the cancelRequestId property value. This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      * @param string|null $value Value to set for the cancelRequestId property.
     */
     public function setCancelRequestId(?string $value): void {

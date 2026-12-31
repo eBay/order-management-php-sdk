@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Type defining the legacyReference container. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID and transaction ID to identify the order line item.
+ * This type is used if the seller wants to identify an order line item using the Item ID and the legacy 'Transaction ID' fields instead of using the <strong>lineitemid</strong> field in an <strong>issueRefund</strong> request.
 */
 class LegacyReference implements AdditionalDataHolder, Parsable 
 {
@@ -32,12 +32,12 @@ class LegacyReference implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $legacyItemId The unique identifier of a listing. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * @var string|null $legacyItemId The unique identifier of a listing. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
     */
     private ?string $legacyItemId = null;
     
     /**
-     * @var string|null $legacyTransactionId The unique identifier of a sale/transaction in legacy/Trading API format. A 'transaction ID' is created once a buyer purchases a 'Buy It Now' item or if an auction listing ends with a winning bidder. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * @var string|null $legacyTransactionId The unique identifier of a sale/transaction in legacy APIs. A 'transaction ID' is created once a buyer either purchases a 'Buy It Now' item or is committed to purchasing the item after winning an auction or having the Best Offer accepted by the seller. This value can be found in the <strong>TransactionID</strong> field under the <strong>Transaction</strong> container in the response of the <strong>GetOrders</strong> call of the Trading API. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
     */
     private ?string $legacyTransactionId = null;
     
@@ -78,7 +78,7 @@ class LegacyReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the legacyItemId property value. The unique identifier of a listing. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * Gets the legacyItemId property value. The unique identifier of a listing. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      * @return string|null
     */
     public function getLegacyItemId(): ?string {
@@ -86,7 +86,7 @@ class LegacyReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the legacyTransactionId property value. The unique identifier of a sale/transaction in legacy/Trading API format. A 'transaction ID' is created once a buyer purchases a 'Buy It Now' item or if an auction listing ends with a winning bidder. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * Gets the legacyTransactionId property value. The unique identifier of a sale/transaction in legacy APIs. A 'transaction ID' is created once a buyer either purchases a 'Buy It Now' item or is committed to purchasing the item after winning an auction or having the Best Offer accepted by the seller. This value can be found in the <strong>TransactionID</strong> field under the <strong>Transaction</strong> container in the response of the <strong>GetOrders</strong> call of the Trading API. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      * @return string|null
     */
     public function getLegacyTransactionId(): ?string {
@@ -112,7 +112,7 @@ class LegacyReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the legacyItemId property value. The unique identifier of a listing. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * Sets the legacyItemId property value. The unique identifier of a listing. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      * @param string|null $value Value to set for the legacyItemId property.
     */
     public function setLegacyItemId(?string $value): void {
@@ -120,7 +120,7 @@ class LegacyReference implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the legacyTransactionId property value. The unique identifier of a sale/transaction in legacy/Trading API format. A 'transaction ID' is created once a buyer purchases a 'Buy It Now' item or if an auction listing ends with a winning bidder. This value can be found in the Transaction container in the response of the getOrder call of the Trading API. Note: Both legacyItemId and legacyTransactionId are needed to identify an order line item.
+     * Sets the legacyTransactionId property value. The unique identifier of a sale/transaction in legacy APIs. A 'transaction ID' is created once a buyer either purchases a 'Buy It Now' item or is committed to purchasing the item after winning an auction or having the Best Offer accepted by the seller. This value can be found in the <strong>TransactionID</strong> field under the <strong>Transaction</strong> container in the response of the <strong>GetOrders</strong> call of the Trading API. Both the <strong>legacyItemId</strong> and <strong>legacyTransactionId</strong> fields are needed to identify an order line item.
      * @param string|null $value Value to set for the legacyTransactionId property.
     */
     public function setLegacyTransactionId(?string $value): void {

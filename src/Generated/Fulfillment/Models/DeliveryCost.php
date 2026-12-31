@@ -37,7 +37,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     private ?Amount $discountAmount = null;
     
     /**
-     * @var Amount|null $handlingCost The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * @var Amount|null $handlingCost The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
     */
     private ?Amount $handlingCost = null;
     
@@ -52,7 +52,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     private ?Amount $shippingCost = null;
     
     /**
-     * @var Amount|null $shippingIntermediationFee This field shows the fee due to eBay's international shipping provider for a line item that is being shipped through the Global Shipping Program.<br><br>This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> The value returned for this field will always be <code>0.0</code> for line items sold in the UK marketplace.</span>
+     * @var Amount|null $shippingIntermediationFee This field shows the fee due to eBay's international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.<br><br>This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
     */
     private ?Amount $shippingIntermediationFee = null;
     
@@ -104,7 +104,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the handlingCost property value. The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * Gets the handlingCost property value. The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      * @return Amount|null
     */
     public function getHandlingCost(): ?Amount {
@@ -128,7 +128,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the shippingIntermediationFee property value. This field shows the fee due to eBay's international shipping provider for a line item that is being shipped through the Global Shipping Program.<br><br>This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> The value returned for this field will always be <code>0.0</code> for line items sold in the UK marketplace.</span>
+     * Gets the shippingIntermediationFee property value. This field shows the fee due to eBay's international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.<br><br>This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      * @return Amount|null
     */
     public function getShippingIntermediationFee(): ?Amount {
@@ -165,7 +165,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the handlingCost property value. The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * Sets the handlingCost property value. The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      * @param Amount|null $value Value to set for the handlingCost property.
     */
     public function setHandlingCost(?Amount $value): void {
@@ -189,7 +189,7 @@ class DeliveryCost implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the shippingIntermediationFee property value. This field shows the fee due to eBay's international shipping provider for a line item that is being shipped through the Global Shipping Program.<br><br>This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.<br><br><span class="tablenote"><strong>Note:</strong> The value returned for this field will always be <code>0.0</code> for line items sold in the UK marketplace.</span>
+     * Sets the shippingIntermediationFee property value. This field shows the fee due to eBay's international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.<br><br>This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      * @param Amount|null $value Value to set for the shippingIntermediationFee property.
     */
     public function setShippingIntermediationFee(?Amount $value): void {

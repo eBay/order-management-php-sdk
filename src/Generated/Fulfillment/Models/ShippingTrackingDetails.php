@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages.
+ * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages. The additional shipping fulfillment is always created as a new fulfillment that coexists with the existing fulfillments for the order.
 */
 class ShippingTrackingDetails implements AdditionalDataHolder, Parsable 
 {

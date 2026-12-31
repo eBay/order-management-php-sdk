@@ -33,7 +33,7 @@ class LinkedOrderLineItem implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<NameValuePair>|null $lineItemAspects This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the listing are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
+     * @var array<NameValuePair>|null $lineItemAspects This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the line item are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
     */
     private ?array $lineItemAspects = null;
     
@@ -115,7 +115,7 @@ class LinkedOrderLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItemAspects property value. This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the listing are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
+     * Gets the lineItemAspects property value. This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the line item are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
      * @return array<NameValuePair>|null
     */
     public function getLineItemAspects(): ?array {
@@ -203,7 +203,7 @@ class LinkedOrderLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItemAspects property value. This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the listing are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
+     * Sets the lineItemAspects property value. This array contains the complete set of item aspects for the linked line item. For example:<br><pre>"lineItemAspects": [<br>    {<br>        "name": "Tire Type",<br>        "value": "All Season"<br>    },<br><br>    ...<br> <br>    {<br>        "name": "Car Type",<br>        "value": "Performance"<br>    }<br>]</pre><span class="tablenote"><strong>Note:</strong> All item specifics for the line item are returned. The name/value pairs returned are in the language of the linked line item's listing site, which may vary from the seller's language.</span>
      * @param array<NameValuePair>|null $value Value to set for the lineItemAspects property.
     */
     public function setLineItemAspects(?array $value): void {

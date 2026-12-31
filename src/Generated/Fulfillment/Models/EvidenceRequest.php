@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type is used by the <strong>evidenceRequests</strong> array that is returned in the <strong>getPaymentDispute</strong> response if one or more evidential documents are being requested to help resolve the payment dispute.
+ * This type is used by the <strong>evidenceRequests</strong> array that is returned in the <strong>getPaymentDispute</strong> response if one or more evidential files are being requested from the seller to help resolve the payment dispute.
 */
 class EvidenceRequest implements AdditionalDataHolder, Parsable 
 {
@@ -32,27 +32,27 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $evidenceId Unique identifier of the evidential file set. Potentially, each evidential file set can have more than one file, that is why there is this file set identifier, and then an identifier for each file within this file set.
+     * @var string|null $evidenceId The unique identifier of the evidential file set. This field is only returned if an evidential file set exists for the payment dispute, and now an additional evidence file is being requested to be added to that same evidential file set.
     */
     private ?string $evidenceId = null;
     
     /**
-     * @var EvidenceTypeEnum|null $evidenceType This enumeration value shows the type of evidential document provided.
+     * @var EvidenceTypeEnum|null $evidenceType This enumeration value shows the type of evidential document that is being requested from the seller.
     */
     private ?EvidenceTypeEnum $evidenceType = null;
     
     /**
-     * @var array<OrderLineItems>|null $lineItems This array shows one or more order line items associated with the evidential document that has been provided.
+     * @var array<OrderLineItems>|null $lineItems This array shows one or more order line items for which the requested evidence file is needed.
     */
     private ?array $lineItems = null;
     
     /**
-     * @var string|null $requestDate The timestamp in this field shows the date/time when eBay requested the evidential document from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * @var string|null $requestDate The timestamp in this field shows the date/time when eBay requested the evidential file from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
     */
     private ?string $requestDate = null;
     
     /**
-     * @var string|null $respondByDate The timestamp in this field shows the date/time when the seller is expected to provide a requested evidential document to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * @var string|null $respondByDate The timestamp in this field shows the date/time when the seller is expected to provide the requested evidential file to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
     */
     private ?string $respondByDate = null;
     
@@ -81,7 +81,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the evidenceId property value. Unique identifier of the evidential file set. Potentially, each evidential file set can have more than one file, that is why there is this file set identifier, and then an identifier for each file within this file set.
+     * Gets the evidenceId property value. The unique identifier of the evidential file set. This field is only returned if an evidential file set exists for the payment dispute, and now an additional evidence file is being requested to be added to that same evidential file set.
      * @return string|null
     */
     public function getEvidenceId(): ?string {
@@ -89,7 +89,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the evidenceType property value. This enumeration value shows the type of evidential document provided.
+     * Gets the evidenceType property value. This enumeration value shows the type of evidential document that is being requested from the seller.
      * @return EvidenceTypeEnum|null
     */
     public function getEvidenceType(): ?EvidenceTypeEnum {
@@ -112,7 +112,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItems property value. This array shows one or more order line items associated with the evidential document that has been provided.
+     * Gets the lineItems property value. This array shows one or more order line items for which the requested evidence file is needed.
      * @return array<OrderLineItems>|null
     */
     public function getLineItems(): ?array {
@@ -120,7 +120,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the requestDate property value. The timestamp in this field shows the date/time when eBay requested the evidential document from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Gets the requestDate property value. The timestamp in this field shows the date/time when eBay requested the evidential file from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @return string|null
     */
     public function getRequestDate(): ?string {
@@ -128,7 +128,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the respondByDate property value. The timestamp in this field shows the date/time when the seller is expected to provide a requested evidential document to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Gets the respondByDate property value. The timestamp in this field shows the date/time when the seller is expected to provide the requested evidential file to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @return string|null
     */
     public function getRespondByDate(): ?string {
@@ -157,7 +157,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the evidenceId property value. Unique identifier of the evidential file set. Potentially, each evidential file set can have more than one file, that is why there is this file set identifier, and then an identifier for each file within this file set.
+     * Sets the evidenceId property value. The unique identifier of the evidential file set. This field is only returned if an evidential file set exists for the payment dispute, and now an additional evidence file is being requested to be added to that same evidential file set.
      * @param string|null $value Value to set for the evidenceId property.
     */
     public function setEvidenceId(?string $value): void {
@@ -165,7 +165,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the evidenceType property value. This enumeration value shows the type of evidential document provided.
+     * Sets the evidenceType property value. This enumeration value shows the type of evidential document that is being requested from the seller.
      * @param EvidenceTypeEnum|null $value Value to set for the evidenceType property.
     */
     public function setEvidenceType(?EvidenceTypeEnum $value): void {
@@ -173,7 +173,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItems property value. This array shows one or more order line items associated with the evidential document that has been provided.
+     * Sets the lineItems property value. This array shows one or more order line items for which the requested evidence file is needed.
      * @param array<OrderLineItems>|null $value Value to set for the lineItems property.
     */
     public function setLineItems(?array $value): void {
@@ -181,7 +181,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the requestDate property value. The timestamp in this field shows the date/time when eBay requested the evidential document from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Sets the requestDate property value. The timestamp in this field shows the date/time when eBay requested the evidential file from the seller in response to a payment dispute. <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @param string|null $value Value to set for the requestDate property.
     */
     public function setRequestDate(?string $value): void {
@@ -189,7 +189,7 @@ class EvidenceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the respondByDate property value. The timestamp in this field shows the date/time when the seller is expected to provide a requested evidential document to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
+     * Sets the respondByDate property value. The timestamp in this field shows the date/time when the seller is expected to provide the requested evidential file to eBay.  <br><br>The timestamps returned here use the <a href="https://www.iso.org/iso-8601-date-and-time-format.html" title="https://www.iso.org " target="_blank">ISO&nbsp;8601</a> 24-hour date and time format, and the time zone used is Universal Coordinated Time (UTC), also known as Greenwich Mean Time (GMT), or Zulu. The ISO 8601 format looks like this: <em>yyyy-MM-ddThh:mm.ss.sssZ</em>. An example would be <code>2019-08-04T19:09:02.768Z</code>.
      * @param string|null $value Value to set for the respondByDate property.
     */
     public function setRespondByDate(?string $value): void {

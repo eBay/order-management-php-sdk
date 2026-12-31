@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type is used for seller provided shipment tracking information.
+ * This type is used for seller-provided shipment tracking information.
 */
 class TrackingInfo implements AdditionalDataHolder, Parsable 
 {

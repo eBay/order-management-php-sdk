@@ -32,7 +32,7 @@ class PaymentDisputeActivity implements AdditionalDataHolder, Parsable
     private ?string $activityDate = null;
     
     /**
-     * @var ActivityEnum|null $activityType This enumeration value indicates the type of activity that occured on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment disute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when seller makes a decision to accept or contest dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment disute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
+     * @var ActivityEnum|null $activityType This enumeration value indicates the type of activity that occurred on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment dispute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when the seller makes a decision to accept or contest the dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment dispute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
     */
     private ?ActivityEnum $activityType = null;
     
@@ -71,7 +71,7 @@ class PaymentDisputeActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the activityType property value. This enumeration value indicates the type of activity that occured on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment disute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when seller makes a decision to accept or contest dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment disute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
+     * Gets the activityType property value. This enumeration value indicates the type of activity that occurred on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment dispute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when the seller makes a decision to accept or contest the dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment dispute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
      * @return ActivityEnum|null
     */
     public function getActivityType(): ?ActivityEnum {
@@ -127,7 +127,7 @@ class PaymentDisputeActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the activityType property value. This enumeration value indicates the type of activity that occured on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment disute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when seller makes a decision to accept or contest dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment disute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
+     * Sets the activityType property value. This enumeration value indicates the type of activity that occurred on the payment dispute. For example, a value of <code>DISPUTE_OPENED</code> is returned when a payment dispute is first created,  a value indicating the seller's decision on the dispute, such as <code>SELLER_CONTEST</code>, is returned when the seller makes a decision to accept or contest the dispute, and a value of <code>DISPUTE_CLOSED</code> is returned when a payment dispute is resolved. See <strong>ActivityEnum</strong> for an explanation of each of the values that may be returned here.
      * @param ActivityEnum|null $value Value to set for the activityType property.
     */
     public function setActivityType(?ActivityEnum $value): void {

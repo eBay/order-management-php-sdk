@@ -32,7 +32,7 @@ class DisputeSummaryResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $href The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> call request that produced the current page of the result set.
+     * @var string|null $href The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> method request that produced the current page of the result set.
     */
     private ?string $href = null;
     
@@ -108,7 +108,7 @@ class DisputeSummaryResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the href property value. The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> call request that produced the current page of the result set.
+     * Gets the href property value. The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> method request that produced the current page of the result set.
      * @return string|null
     */
     public function getHref(): ?string {
@@ -187,7 +187,7 @@ class DisputeSummaryResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the href property value. The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> call request that produced the current page of the result set.
+     * Sets the href property value. The URI of the <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries" target="_blank ">getPaymentDisputeSummaries</a> method request that produced the current page of the result set.
      * @param string|null $value Value to set for the href property.
     */
     public function setHref(?string $value): void {

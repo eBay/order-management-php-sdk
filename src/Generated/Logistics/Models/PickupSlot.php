@@ -47,7 +47,7 @@ class PickupSlot implements AdditionalDataHolder, Parsable
     private ?string $pickupSlotStartTime = null;
     
     /**
-     * @var string|null $pickupSlotTimeZone The time zone of the pickup location, returned as <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
+     * @var string|null $pickupSlotTimeZone The time zone of the pickup location, returned as a <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
     */
     private ?string $pickupSlotTimeZone = null;
     
@@ -114,7 +114,7 @@ class PickupSlot implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
+     * Gets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as a <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
      * @return string|null
     */
     public function getPickupSlotTimeZone(): ?string {
@@ -166,7 +166,7 @@ class PickupSlot implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
+     * Sets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as a <a href="https://www.iana.org/time-zones " target="_blank">Time Zone Database</a> ID (also known as an Olson time zone ID).
      * @param string|null $value Value to set for the pickupSlotTimeZone property.
     */
     public function setPickupSlotTimeZone(?string $value): void {

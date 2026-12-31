@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * An instance of an error or warning as defined by COS/ETS standard's ErrorData - https://github.corp.ebay.com/commerceos/cos-error-and-exceptions/blob/v3.0.0/error-and-exception-handling.md#5-binding-errors-to-a-service-response. It corresponds to Java implementation - https://github.corp.ebay.com/commerceos/cos-error/blob/master/src/main/java/com/ebay/cos/raptor/error/v3/ErrorDetailV3.java
+ * This type is used to provide details on an error or warning that occurred after a call to an API operation.
 */
 class ErrorDetail implements AdditionalDataHolder, Parsable 
 {
@@ -33,47 +33,47 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $category The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * @var string|null $category This field indicates whether the error is an application error, a request error, or a business logic error.
     */
     private ?string $category = null;
     
     /**
-     * @var string|null $domain The domain your service/application is in
+     * @var string|null $domain The name for the primary domain where the error occurred.
     */
     private ?string $domain = null;
     
     /**
-     * @var int|null $errorId uniquely identifying the error within its Domain.
+     * @var int|null $errorId The unique identifier of the error.
     */
     private ?int $errorId = null;
     
     /**
-     * @var array<string>|null $inputRefIds Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * @var array<string>|null $inputRefIds An array of one or more request elements most closely associated with the error.
     */
     private ?array $inputRefIds = null;
     
     /**
-     * @var string|null $longMessage An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * @var string|null $longMessage The long version of the error message.
     */
     private ?string $longMessage = null;
     
     /**
-     * @var string|null $message A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.
+     * @var string|null $message The error message, which often contains information on how to correct the problem.
     */
     private ?string $message = null;
     
     /**
-     * @var array<string>|null $outputRefIds Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * @var array<string>|null $outputRefIds An array of one or more response elements most closely associated with the error.
     */
     private ?array $outputRefIds = null;
     
     /**
-     * @var array<ErrorParameter>|null $parameters Used to specify information relevant to the end user/client.
+     * @var array<ErrorParameter>|null $parameters An array of name/value pairs that describe details of the error condition.
     */
     private ?array $parameters = null;
     
     /**
-     * @var string|null $subdomain Name of the subsystem or subdivision of the domain
+     * @var string|null $subdomain The name for the subdomain where the error occurred.
     */
     private ?string $subdomain = null;
     
@@ -102,7 +102,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the category property value. The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * Gets the category property value. This field indicates whether the error is an application error, a request error, or a business logic error.
      * @return string|null
     */
     public function getCategory(): ?string {
@@ -110,7 +110,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the domain property value. The domain your service/application is in
+     * Gets the domain property value. The name for the primary domain where the error occurred.
      * @return string|null
     */
     public function getDomain(): ?string {
@@ -118,7 +118,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the errorId property value. uniquely identifying the error within its Domain.
+     * Gets the errorId property value. The unique identifier of the error.
      * @return int|null
     */
     public function getErrorId(): ?int {
@@ -159,7 +159,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the inputRefIds property value. Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * Gets the inputRefIds property value. An array of one or more request elements most closely associated with the error.
      * @return array<string>|null
     */
     public function getInputRefIds(): ?array {
@@ -167,7 +167,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the longMessage property value. An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * Gets the longMessage property value. The long version of the error message.
      * @return string|null
     */
     public function getLongMessage(): ?string {
@@ -175,7 +175,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the message property value. A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.
+     * Gets the message property value. The error message, which often contains information on how to correct the problem.
      * @return string|null
     */
     public function getMessage(): ?string {
@@ -183,7 +183,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the outputRefIds property value. Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * Gets the outputRefIds property value. An array of one or more response elements most closely associated with the error.
      * @return array<string>|null
     */
     public function getOutputRefIds(): ?array {
@@ -191,7 +191,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the parameters property value. Used to specify information relevant to the end user/client.
+     * Gets the parameters property value. An array of name/value pairs that describe details of the error condition.
      * @return array<ErrorParameter>|null
     */
     public function getParameters(): ?array {
@@ -199,7 +199,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the subdomain property value. Name of the subsystem or subdivision of the domain
+     * Gets the subdomain property value. The name for the subdomain where the error occurred.
      * @return string|null
     */
     public function getSubdomain(): ?string {
@@ -232,7 +232,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the category property value. The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * Sets the category property value. This field indicates whether the error is an application error, a request error, or a business logic error.
      * @param string|null $value Value to set for the category property.
     */
     public function setCategory(?string $value): void {
@@ -240,7 +240,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the domain property value. The domain your service/application is in
+     * Sets the domain property value. The name for the primary domain where the error occurred.
      * @param string|null $value Value to set for the domain property.
     */
     public function setDomain(?string $value): void {
@@ -248,7 +248,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the errorId property value. uniquely identifying the error within its Domain.
+     * Sets the errorId property value. The unique identifier of the error.
      * @param int|null $value Value to set for the errorId property.
     */
     public function setErrorId(?int $value): void {
@@ -256,7 +256,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the inputRefIds property value. Identifies specific request elements associated with the error, if any. inputRefId's response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * Sets the inputRefIds property value. An array of one or more request elements most closely associated with the error.
      * @param array<string>|null $value Value to set for the inputRefIds property.
     */
     public function setInputRefIds(?array $value): void {
@@ -264,7 +264,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the longMessage property value. An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * Sets the longMessage property value. The long version of the error message.
      * @param string|null $value Value to set for the longMessage property.
     */
     public function setLongMessage(?string $value): void {
@@ -272,7 +272,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the message property value. A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.
+     * Sets the message property value. The error message, which often contains information on how to correct the problem.
      * @param string|null $value Value to set for the message property.
     */
     public function setMessage(?string $value): void {
@@ -280,7 +280,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the outputRefIds property value. Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * Sets the outputRefIds property value. An array of one or more response elements most closely associated with the error.
      * @param array<string>|null $value Value to set for the outputRefIds property.
     */
     public function setOutputRefIds(?array $value): void {
@@ -288,7 +288,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the parameters property value. Used to specify information relevant to the end user/client.
+     * Sets the parameters property value. An array of name/value pairs that describe details of the error condition.
      * @param array<ErrorParameter>|null $value Value to set for the parameters property.
     */
     public function setParameters(?array $value): void {
@@ -296,7 +296,7 @@ class ErrorDetail implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the subdomain property value. Name of the subsystem or subdivision of the domain
+     * Sets the subdomain property value. The name for the subdomain where the error occurred.
      * @param string|null $value Value to set for the subdomain property.
     */
     public function setSubdomain(?string $value): void {

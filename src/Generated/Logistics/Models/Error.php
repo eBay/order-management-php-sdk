@@ -69,7 +69,7 @@ class Error extends ApiException implements AdditionalDataHolder, Parsable
     private ?array $outputRefIds = null;
     
     /**
-     * @var array<ErrorParameter>|null $parameters An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * @var array<ErrorParameter>|null $parameters An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
     */
     private ?array $parameters = null;
     
@@ -192,7 +192,7 @@ class Error extends ApiException implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Gets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @return array<ErrorParameter>|null
     */
     public function getParameters(): ?array {
@@ -297,7 +297,7 @@ class Error extends ApiException implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Sets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @param array<ErrorParameter>|null $value Value to set for the parameters property.
     */
     public function setParameters(?array $value): void {

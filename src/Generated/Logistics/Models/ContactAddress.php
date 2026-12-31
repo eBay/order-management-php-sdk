@@ -47,7 +47,7 @@ class ContactAddress implements AdditionalDataHolder, Parsable
     private ?string $city = null;
     
     /**
-     * @var CountryCodeEnum|null $countryCode The country of the address, represented as two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
+     * @var CountryCodeEnum|null $countryCode The country of the address, represented as a two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
     */
     private ?CountryCodeEnum $countryCode = null;
     
@@ -115,7 +115,7 @@ class ContactAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the countryCode property value. The country of the address, represented as two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
+     * Gets the countryCode property value. The country of the address, represented as a two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
      * @return CountryCodeEnum|null
     */
     public function getCountryCode(): ?CountryCodeEnum {
@@ -211,7 +211,7 @@ class ContactAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the countryCode property value. The country of the address, represented as two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
+     * Sets the countryCode property value. The country of the address, represented as a two-letter <a href="https://www.iso.org/iso-3166-country-codes.html" title="https://www.iso.org" target="_blank">ISO 3166</a> country code. For example, <code>US</code> represents the United States and <code>DE</code> represents Germany.
      * @param CountryCodeEnum|null $value Value to set for the countryCode property.
     */
     public function setCountryCode(?CountryCodeEnum $value): void {

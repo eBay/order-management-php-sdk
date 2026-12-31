@@ -52,7 +52,7 @@ class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Parsable
     private ?string $rateId = null;
     
     /**
-     * @var Contact|null $returnTo The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in shipping quote. 
+     * @var Contact|null $returnTo The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in the shipping quote. 
     */
     private ?Contact $returnTo = null;
     
@@ -134,7 +134,7 @@ class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in shipping quote. 
+     * Gets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in the shipping quote. 
      * @return Contact|null
     */
     public function getReturnTo(): ?Contact {
@@ -204,7 +204,7 @@ class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in shipping quote. 
+     * Sets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the <strong>shipFrom</strong> address returned in the shipping quote. 
      * @param Contact|null $value Value to set for the returnTo property.
     */
     public function setReturnTo(?Contact $value): void {

@@ -22,7 +22,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the specifications for the entire collection of shipping fulfillments that are associated with the order specified by a <a href="/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments" target="_blank">getShippingFulfillments</a> call. The <strong>fulfillments</strong> container returns an array of all the fulfillments in the collection.
+ * This type contains the details on all fulfillments associated with the specified order.
 */
 class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsable 
 {
@@ -32,27 +32,27 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     private ?array $additionalData = null;
     
     /**
-     * @var array<ShippingFulfillment>|null $fulfillments This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * @var array<ShippingFulfillment>|null $fulfillments This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used <strong>createAdditionalShippingFulfillment</strong> to create additional fulfillments.
     */
     private ?array $fulfillments = null;
     
     /**
-     * @var int|null $limit Maximum number of fulfillments returned per page.
+     * @var int|null $limit The maximum number of fulfillments that can be returned per page of results.
     */
     private ?int $limit = null;
     
     /**
-     * @var string|null $next URI of the next page of results, if one exists.
+     * @var string|null $next The URI of the next page of results, if one exists.
     */
     private ?string $next = null;
     
     /**
-     * @var int|null $offset Number of fulfillments skipped before this page.
+     * @var int|null $offset The number of fulfillments to skip before rendering this page.
     */
     private ?int $offset = null;
     
     /**
-     * @var string|null $prev URI of the previous page of results, if one exists.
+     * @var string|null $prev The URI of the previous page of results, if one exists.
     */
     private ?string $prev = null;
     
@@ -108,7 +108,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the fulfillments property value. This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * Gets the fulfillments property value. This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used <strong>createAdditionalShippingFulfillment</strong> to create additional fulfillments.
      * @return array<ShippingFulfillment>|null
     */
     public function getFulfillments(): ?array {
@@ -116,7 +116,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the limit property value. Maximum number of fulfillments returned per page.
+     * Gets the limit property value. The maximum number of fulfillments that can be returned per page of results.
      * @return int|null
     */
     public function getLimit(): ?int {
@@ -124,7 +124,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the next property value. URI of the next page of results, if one exists.
+     * Gets the next property value. The URI of the next page of results, if one exists.
      * @return string|null
     */
     public function getNext(): ?string {
@@ -132,7 +132,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the offset property value. Number of fulfillments skipped before this page.
+     * Gets the offset property value. The number of fulfillments to skip before rendering this page.
      * @return int|null
     */
     public function getOffset(): ?int {
@@ -140,7 +140,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the prev property value. URI of the previous page of results, if one exists.
+     * Gets the prev property value. The URI of the previous page of results, if one exists.
      * @return string|null
     */
     public function getPrev(): ?string {
@@ -187,7 +187,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the fulfillments property value. This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * Sets the fulfillments property value. This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used <strong>createAdditionalShippingFulfillment</strong> to create additional fulfillments.
      * @param array<ShippingFulfillment>|null $value Value to set for the fulfillments property.
     */
     public function setFulfillments(?array $value): void {
@@ -195,7 +195,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the limit property value. Maximum number of fulfillments returned per page.
+     * Sets the limit property value. The maximum number of fulfillments that can be returned per page of results.
      * @param int|null $value Value to set for the limit property.
     */
     public function setLimit(?int $value): void {
@@ -203,7 +203,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the next property value. URI of the next page of results, if one exists.
+     * Sets the next property value. The URI of the next page of results, if one exists.
      * @param string|null $value Value to set for the next property.
     */
     public function setNext(?string $value): void {
@@ -211,7 +211,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the offset property value. Number of fulfillments skipped before this page.
+     * Sets the offset property value. The number of fulfillments to skip before rendering this page.
      * @param int|null $value Value to set for the offset property.
     */
     public function setOffset(?int $value): void {
@@ -219,7 +219,7 @@ class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the prev property value. URI of the previous page of results, if one exists.
+     * Sets the prev property value. The URI of the previous page of results, if one exists.
      * @param string|null $value Value to set for the prev property.
     */
     public function setPrev(?string $value): void {

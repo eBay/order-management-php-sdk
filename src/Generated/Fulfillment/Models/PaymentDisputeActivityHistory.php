@@ -27,7 +27,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class PaymentDisputeActivityHistory implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var array<PaymentDisputeActivity>|null $activity This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
+     * @var array<PaymentDisputeActivity>|null $activity This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
     */
     private ?array $activity = null;
     
@@ -53,7 +53,7 @@ class PaymentDisputeActivityHistory implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
+     * Gets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
      * @return array<PaymentDisputeActivity>|null
     */
     public function getActivity(): ?array {
@@ -89,7 +89,7 @@ class PaymentDisputeActivityHistory implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
+     * Sets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The <strong>getActivities</strong> response is dynamic, and grows with each recorded activity.
      * @param array<PaymentDisputeActivity>|null $value Value to set for the activity property.
     */
     public function setActivity(?array $value): void {

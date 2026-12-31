@@ -37,7 +37,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     private ?string $addressLine1 = null;
     
     /**
-     * @var string|null $addressLine2 The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * @var string|null $addressLine2 The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
     */
     private ?string $addressLine2 = null;
     
@@ -57,7 +57,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     private ?string $county = null;
     
     /**
-     * @var string|null $fullName The full name of return address owner.
+     * @var string|null $fullName The full name of the return address owner.
     */
     private ?string $fullName = null;
     
@@ -109,7 +109,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the addressLine2 property value. The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * Gets the addressLine2 property value. The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      * @return string|null
     */
     public function getAddressLine2(): ?string {
@@ -160,7 +160,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fullName property value. The full name of return address owner.
+     * Gets the fullName property value. The full name of the return address owner.
      * @return string|null
     */
     public function getFullName(): ?string {
@@ -225,7 +225,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the addressLine2 property value. The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * Sets the addressLine2 property value. The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      * @param string|null $value Value to set for the addressLine2 property.
     */
     public function setAddressLine2(?string $value): void {
@@ -257,7 +257,7 @@ class ReturnAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fullName property value. The full name of return address owner.
+     * Sets the fullName property value. The full name of the return address owner.
      * @param string|null $value Value to set for the fullName property.
     */
     public function setFullName(?string $value): void {

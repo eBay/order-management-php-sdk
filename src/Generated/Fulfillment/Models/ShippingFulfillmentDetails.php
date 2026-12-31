@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * This type contains the details for creating a fulfillment for an order.
+ * This type contains the details for creating a fulfillment for an order. Use this type with <strong>createShippingFulfillment</strong> to create the initial fulfillment for a shipment/package, or to replace the originally submitted fulfillment details. To create an additional fulfillment that coexists with an existing one, use <strong>createAdditionalShippingFulfillment</strong> instead.
 */
 class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsable 
 {
@@ -33,7 +33,7 @@ class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<LineItemReference>|null $lineItems This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * @var array<LineItemReference>|null $lineItems This array contains a list of one or more line items and the quantity that will be shipped in the same package.
     */
     private ?array $lineItems = null;
     
@@ -91,7 +91,7 @@ class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItems property value. This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * Gets the lineItems property value. This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      * @return array<LineItemReference>|null
     */
     public function getLineItems(): ?array {
@@ -143,7 +143,7 @@ class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItems property value. This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * Sets the lineItems property value. This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      * @param array<LineItemReference>|null $value Value to set for the lineItems property.
     */
     public function setLineItems(?array $value): void {

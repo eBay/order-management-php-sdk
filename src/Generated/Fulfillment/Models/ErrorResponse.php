@@ -23,7 +23,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Error reponse with all error details in COS/ETS format.
+ * This type is used if one or more errors or warnings are triggered by a call to an API operation.
 */
 class ErrorResponse extends ApiException implements AdditionalDataHolder, Parsable 
 {

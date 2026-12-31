@@ -21,7 +21,7 @@ namespace EBay\OrderManagement\GraphQL\Types\ReturnOperations\AppendSellerReturn
 readonly class ReturnReasonCondition
 {
     public function __construct(
-        /** @var (ReturnReason|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|ReturnReasonUndisclosed|WrongItemReceived)[] */
+        /** @var (ReturnReason|ArrivedLate|Counterfeit|DamagedItemReceived|Defective|DidNotLikeItem|FitCompatibilityIssue|FoundBetterPrice|ItemMiscategorized|ItemNotPickedUp|MissingParts|NoLongerNeedItem|NotAsDescribed|OrderedAccidentally|OrderedWrongSize|OtherReturnReason|PurchaseContractWithdrawal|ReturnReasonUndisclosed|WrongItemReceived)[] */
         public array $returnReasonList = [],
     ) {}
 

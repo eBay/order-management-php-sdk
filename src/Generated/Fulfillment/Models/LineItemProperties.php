@@ -37,7 +37,7 @@ class LineItemProperties implements AdditionalDataHolder, Parsable
     private ?bool $buyerProtection = null;
     
     /**
-     * @var bool|null $fromBestOffer This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * @var bool|null $fromBestOffer This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
     */
     private ?bool $fromBestOffer = null;
     
@@ -92,7 +92,7 @@ class LineItemProperties implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the fromBestOffer property value. This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * Gets the fromBestOffer property value. This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      * @return bool|null
     */
     public function getFromBestOffer(): ?bool {
@@ -135,7 +135,7 @@ class LineItemProperties implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the fromBestOffer property value. This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * Sets the fromBestOffer property value. This field is only returned if <code>true</code> and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      * @param bool|null $value Value to set for the fromBestOffer property.
     */
     public function setFromBestOffer(?bool $value): void {
